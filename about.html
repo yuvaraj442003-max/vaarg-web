@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Vaarg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:       #0ea5e9;
+      --accent-dark:  #0369a1;
+      --accent-light: #e0f2fe;
+      --gold:         #f59e0b;
+      --dark:         #0b1120;
+      --dark-2:       #1e293b;
+      --text-muted:   #64748b;
+      --white:        #ffffff;
+      --bg:           #f8fafc;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+ /* ══ TOPBAR ══ */
+    .topbar {
+      background: var(--dark);
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 80px;           /* ✅ reduced height */
+      font-size: 12px;
+      gap: 1rem;
+    }
+
+    /* ── Logo inside topbar ── */
+    .topbar .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .topbar .logo img {
+      height: 60px;           /* ✅ reduced logo height */
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .top-info {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .top-info > div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-info i {
+      color: var(--accent);
+      font-size: 11px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 7px;
+    }
+    .social-icons a {
+      color: #94a3b8;
+      font-size: 11px;
+      width: 25px;
+      height: 25px;
+      border: 1px solid #334155;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .social-icons a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 1px 0 #e2e8f0;
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 60px;
+    }
+    .nav-logo {
+      font-size: 21px; font-weight: 800; color: var(--accent);
+      text-decoration: none; letter-spacing: -0.5px;
+      text-transform: lowercase; display: none;
+    }
+    .nav-links { list-style: none; display: flex; align-items: center; }
+    .nav-links li a {
+      display: flex; align-items: center;
+      padding: 1.1rem 1.15rem;
+      text-decoration: none; color: #475569;
+      font-size: 13.5px; font-weight: 500;
+      white-space: nowrap; transition: color 0.2s; position: relative;
+    }
+    .nav-links li a::after {
+      content: ''; position: absolute; bottom: 0;
+      left: 1.15rem; right: 1.15rem; height: 2px;
+      background: var(--accent); transform: scaleX(0); transition: transform 0.25s;
+    }
+    .nav-links li a:hover::after, .nav-links li a.active::after { transform: scaleX(1); }
+    .nav-links li a.active, .nav-links li a:hover { color: var(--accent); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none; background: none;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    .hamburger:hover { background: var(--accent-light); }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--dark-2); border-radius: 2px; transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 60px; left: 0; right: 0;
+      background: #fff;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      z-index: 199; border-top: 1px solid #e2e8f0;
+      padding: 0.5rem 0 1rem;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .mobile-menu.open {
+      display: block; opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu ul li a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.75rem 5%; font-size: 14px; font-weight: 500;
+      color: #475569; text-decoration: none; transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .mobile-menu ul li a:hover, .mobile-menu ul li a.active {
+      color: var(--accent); background: var(--accent-light); border-left-color: var(--accent);
+    }
+    .mobile-menu ul li a i { font-size: 13px; width: 18px; text-align: center; }
+
+    /* ══════════════════════════════════════
+       PAGE HERO
+    ══════════════════════════════════════ */
+    .page-hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 0 5% 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('src/img/productive img.jpg') center / cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(11,17,32,0.45) 0%,
+        rgba(3,69,120,0.60) 40%,
+        rgba(11,17,32,0.82) 100%
+      );
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column;
+      align-items: center;
+      padding-top: 2rem;
+      padding-bottom: 8rem;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,165,233,0.18);
+      border: 1px solid rgba(14,165,233,0.45);
+      color: #7dd3fc; font-size: 13px; font-weight: 600;
+      padding: 7px 20px; border-radius: 100px;
+      margin-bottom: 1.6rem; letter-spacing: 0.3px;
+      backdrop-filter: blur(8px);
+      animation: fadeDown 0.7s ease both;
+    }
+    .hero-badge i { color: var(--accent); font-size: 11px; }
+    .hero-badge strong { color: #fff; }
+
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      color: #f1f5f9;
+      letter-spacing: -1.5px;
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+      max-width: 800px;
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+    .page-hero h1 span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.7vw, 1.05rem);
+      color: #cbd5e1;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 2.4rem;
+      animation: fadeUp 0.7s 0.28s ease both;
+    }
+
+    .hero-cta-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s 0.4s ease both;
+      margin-bottom: 2rem;
+    }
+    .hcta-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 0.9rem 2.2rem; border-radius: 8px;
+      font-size: 14.5px; font-weight: 700;
+      text-decoration: none; transition: all 0.25s; cursor: pointer;
+      letter-spacing: 0.2px;
+    }
+    .hcta-btn.primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 8px 28px rgba(14,165,233,0.4);
+    }
+    .hcta-btn.primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(14,165,233,0.5);
+    }
+    .hcta-btn.ghost {
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+    .hcta-btn.ghost:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; color: #94a3b8;
+      margin-bottom: 0;
+      animation: fadeUp 0.7s 0.48s ease both;
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .breadcrumb i { font-size: 10px; color: #64748b; }
+
+    /* ══════════════════════════════════════
+       HERO STATS STRIP — training page style
+    ══════════════════════════════════════ */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 3;
+      background: rgba(11,17,32,0.95);
+      border-top: 1px solid rgba(14,165,233,0.2);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      animation: fadeUp 0.7s 0.55s ease both;
+    }
+    .hs-item {
+      text-align: center;
+      padding: 1.6rem 1rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .hs-item:last-child { border-right: none; }
+    .hs-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #0ea5e9;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .hs-num sup {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f59e0b;
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+    .hs-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 7px;
+    }
+
+    /* Keyframes */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════════════
+       SHARED
+    ══════════════════════════════════════ */
+    .section-tag {
+      display: inline-block; color: var(--accent);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 1rem;
+      padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent-light);
+    }
+
+    /* ══════════════════════════════════════
+       ABOUT INTRO
+    ══════════════════════════════════════ */
+    .about-intro { background: #fff; padding: 5rem 5%; }
+    .about-intro .inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .intro-image { position: relative; }
+    .intro-image img {
+      width: 100%; height: 420px; object-fit: cover;
+      border-radius: 16px; display: block; transition: transform 0.5s ease;
+    }
+    .intro-image:hover img { transform: scale(1.03); }
+    .intro-image .img-badge {
+      position: absolute; bottom: 20px; left: 20px;
+      background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 700;
+      padding: 8px 16px; border-radius: 8px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .intro-image::before {
+      content: ''; position: absolute;
+      top: -12px; left: -12px; width: 80px; height: 80px;
+      border-top: 3px solid var(--accent);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px 0 0 0; pointer-events: none; z-index: 1;
+    }
+    .intro-image .stat-card {
+      position: absolute; top: 24px; right: -20px;
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 1rem 1.4rem;
+      text-align: center; box-shadow: 0 8px 30px rgba(15,23,42,0.1); z-index: 2;
+    }
+    .intro-image .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .intro-image .stat-card .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+    .intro-content h2 {
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 800;
+      color: var(--dark); line-height: 1.22; margin-bottom: 1.1rem; letter-spacing: -0.5px;
+    }
+    .intro-content p { font-size: 0.94rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 1.2rem; text-align: justify; }
+    .highlight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.6rem; }
+    .highlight-item {
+      background: var(--bg); border: 1px solid #e2e8f0;
+      border-radius: 10px; padding: 1rem;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .highlight-item i { color: var(--accent); font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+    .highlight-item span { font-size: 0.83rem; font-weight: 600; color: var(--dark); line-height: 1.4; }
+
+    /* ══════════════════════════════════════
+       STATS BAR
+    ══════════════════════════════════════ */
+    .stats-bar { background: var(--dark); padding: 3.5rem 5%; }
+    .stats-bar .inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-num { font-size: 2.4rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-num span { color: var(--gold); }
+    .stat-lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+
+    /* ══════════════════════════════════════
+       PILLARS
+    ══════════════════════════════════════ */
+    .pillars-section { padding: 3rem 5% 6rem; background: var(--bg); }
+    .pillars-header { max-width: 620px; margin: 0 auto 4rem; text-align: center; }
+    .pillars-header h2 {
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 800;
+      color: var(--dark); letter-spacing: -0.5px; margin-bottom: 0.75rem;
+    }
+    .pillars-header p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.75; }
+
+    .pillar-block {
+      max-width: 1200px; margin: 0 auto 5rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .pillar-block:last-child { margin-bottom: 0; }
+    .pillar-block.reverse { direction: rtl; }
+    .pillar-block.reverse > * { direction: ltr; }
+
+    .pb-image { position: relative; border-radius: 16px; overflow: hidden; }
+    .pb-image img {
+      width: 100%; height: 360px; object-fit: cover;
+      border-radius: 16px; display: block; transition: transform 0.5s ease;
+    }
+    .pillar-block:hover .pb-image img { transform: scale(1.04); }
+    .pb-image .img-badge {
+      position: absolute; bottom: 20px; left: 20px;
+      background: var(--dark); color: #fff;
+      font-size: 12px; font-weight: 700; padding: 8px 16px;
+      border-radius: 8px; letter-spacing: 0.5px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pb-image::before {
+      content: ''; position: absolute;
+      top: -10px; left: -10px; width: 70px; height: 70px;
+      border-top: 3px solid var(--accent);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px 0 0 0; pointer-events: none; z-index: 1;
+    }
+    .pb-content h3 {
+      font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 800;
+      color: var(--dark); line-height: 1.25; margin-bottom: 1rem; letter-spacing: -0.3px;
+    }
+    .pb-content p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 1.4rem; text-align: justify; }
+    .pb-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .pb-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.87rem; color: var(--dark); font-weight: 500; line-height: 1.5;
+    }
+    .pb-features li i {
+      width: 20px; height: 20px; flex-shrink: 0;
+      background: var(--accent-light); color: var(--accent);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 9px; margin-top: 1px;
+    }
+
+    /* ══════════════════════════════════════
+       CTA
+    ══════════════════════════════════════ */
+    .team-cta { background: #fff; padding: 5rem 5%; text-align: center; }
+    .team-cta h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800;
+      color: var(--dark); letter-spacing: -0.5px; margin-bottom: 0.8rem;
+    }
+    .team-cta p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.75; max-width: 580px; margin: 0 auto 2rem; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.8rem 2rem; border-radius: 8px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .cta-btn.primary { background: var(--accent); color: #fff; }
+    .cta-btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .cta-btn.outline { border: 1.5px solid var(--accent); color: var(--accent); background: transparent; }
+    .cta-btn.outline:hover { background: var(--accent-light); }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    .footer { background: var(--dark); color: #94a3b8; font-size: 0.9rem; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+      gap: 3rem; padding: 4.5rem 5%;
+      border-bottom: 1px solid #1e293b;
+      max-width: 1300px; margin: 0 auto;
+    }
+    .footer-logo { font-size: 26px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; margin-bottom: 1rem; text-transform: lowercase; display: block; }
+    .footer-brand p { line-height: 1.8; color: #64748b; margin-bottom: 1.4rem; font-size: 0.87rem; }
+    .footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 8px;
+      border: 1px solid #1e293b;
+      display: flex; align-items: center; justify-content: center;
+      color: #64748b; font-size: 13px; text-decoration: none; transition: all 0.25s;
+    }
+    .footer-socials a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
+
+    .footer-col h4 {
+      color: #f1f5f9; font-size: 0.95rem; font-weight: 700;
+      margin-bottom: 1.4rem; position: relative; padding-bottom: 0.7rem;
+    }
+    .footer-col h4::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 32px; height: 2px; background: var(--accent); border-radius: 2px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      color: #64748b; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.875rem; transition: all 0.2s;
+    }
+    .footer-col ul li a i { font-size: 10px; color: var(--accent); }
+    .footer-col ul li a:hover { color: var(--accent); gap: 12px; }
+
+    .footer-contact-list { display: flex; flex-direction: column; gap: 13px; margin-bottom: 1.6rem; }
+    .fc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; color: #64748b; }
+    .fc-item i { color: var(--accent); margin-top: 3px; font-size: 12px; flex-shrink: 0; }
+
+    .footer-newsletter p { font-size: 0.82rem; color: #64748b; margin-bottom: 0.6rem; }
+    .nl-form { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid #1e293b; }
+    .nl-form input {
+      flex: 1; min-width: 0; background: #0f172a; border: none; outline: none;
+      padding: 0.62rem 0.9rem; font-size: 0.82rem;
+      color: #f1f5f9; font-family: 'Poppins', sans-serif;
+    }
+    .nl-form input::placeholder { color: #334155; }
+    .nl-form button {
+      background: var(--accent); border: none; padding: 0 1rem;
+      color: #fff; cursor: pointer; font-size: 12px;
+      flex-shrink: 0; transition: background 0.2s;
+    }
+    .nl-form button:hover { background: var(--accent-dark); }
+
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.3rem 5%; font-size: 0.82rem; color: #475569;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom strong { color: var(--accent); }
+
+    /* back to top */
+    .back-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 44px; height: 44px;
+      background: var(--accent); color: #fff;
+      border-radius: 10px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; box-shadow: 0 4px 20px rgba(14,165,233,0.4);
+      opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 300;
+    }
+    .back-top.visible { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--accent-dark); transform: translateY(-3px); }
+
+    /* ════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .about-intro .inner { gap: 3.5rem; }
+      .pillar-block { gap: 3rem; }
+      .intro-image .stat-card { right: 0; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-brand { grid-column: 1 / -1; }
+      .hero-stats { grid-template-columns: repeat(4,1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .top-info .ti:not(.ti-social) { display: none; }
+      .hamburger { display: flex; }
+      .nav-logo { display: block; }
+      .nav-links { display: none; }
+
+      .page-hero { min-height: 92vh; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .hs-item { border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .hs-item:nth-child(2n) { border-right: none; }
+      .hs-item:nth-child(3), .hs-item:nth-child(4) { border-bottom: none; }
+
+      .about-intro .inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .intro-image img { height: 280px; }
+      .intro-image .stat-card { top: auto; right: 20px; bottom: 70px; }
+      .highlight-grid { grid-template-columns: 1fr 1fr; }
+
+      .pillar-block, .pillar-block.reverse {
+        grid-template-columns: 1fr; direction: ltr;
+        gap: 2rem; margin-bottom: 3.5rem;
+      }
+      .pb-image img { height: 260px; }
+      .stats-bar .inner { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5%; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      .page-hero h1 { font-size: 2rem; letter-spacing: -0.8px; }
+      .about-intro { padding: 3.5rem 4%; }
+      .pillars-section { padding: 2rem 4% 4rem; }
+      .pillars-header { margin-bottom: 2.5rem; }
+      .team-cta { padding: 3.5rem 4%; }
+      .stats-bar { padding: 2.5rem 4%; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 0.45rem 4%; }
+      .topbar .logo { font-size: 19px; }
+      .social-icons a { width: 25px; height: 25px; font-size: 11px; }
+      .navbar { height: 54px; padding: 0 4%; }
+      .nav-logo { font-size: 19px; }
+
+      .page-hero { min-height: 100vh; }
+      .page-hero-content { padding-bottom: 10rem; }
+      .page-hero h1 { font-size: 1.75rem; }
+      .hero-sub { font-size: 0.88rem; }
+      .hero-badge { font-size: 11.5px; padding: 5px 14px; }
+      .hero-cta-btns { flex-direction: column; align-items: center; }
+      .hcta-btn { width: 100%; max-width: 280px; justify-content: center; }
+
+      .hero-stats { grid-template-columns: repeat(2,1fr); }
+      .hs-num { font-size: 2rem; }
+      .hs-lbl { font-size: 9px; letter-spacing: 1.5px; }
+      .hs-item { padding: 1.2rem 0.5rem; }
+
+      .about-intro { padding: 3rem 4%; }
+      .intro-image img { height: 230px; }
+      .intro-image::before { display: none; }
+      .intro-image .stat-card {
+        position: static; display: flex; align-items: center; gap: 1rem;
+        margin-top: 1rem; padding: 0.8rem 1.2rem;
+        border-radius: 10px; width: 100%; justify-content: center;
+      }
+      .intro-image .stat-card .num { font-size: 1.6rem; }
+      .highlight-grid { grid-template-columns: 1fr; }
+      .pb-image img { height: 215px; }
+      .pb-image::before { display: none; }
+
+      .stats-bar { padding: 2.5rem 4%; }
+      .stats-bar .inner { gap: 1.5rem; }
+      .stat-num { font-size: 2rem; }
+
+      .team-cta { padding: 3rem 4%; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .cta-btn { width: 100%; max-width: 300px; justify-content: center; }
+
+      .footer-top { grid-template-columns: 1fr; padding: 2.5rem 4%; gap: 2rem; }
+      .footer-brand { grid-column: auto; }
+      .footer-bottom { flex-direction: column; text-align: center; padding: 1rem 4%; }
+      .back-top { bottom: 16px; right: 16px; width: 38px; height: 38px; }
+    }
+
+    @media (max-width: 400px) {
+      .topbar .logo { font-size: 17px; }
+      .page-hero h1 { font-size: 1.5rem; }
+      .hero-sub { font-size: 0.84rem; }
+      .intro-content h2 { font-size: 1.3rem; }
+      .pb-content h3 { font-size: 1.2rem; }
+      .stat-num { font-size: 1.75rem; }
+      .section-tag { font-size: 10.5px; letter-spacing: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="logo">
+    <img src="src/img/logo.png" alt="Vaarg Logo">
+  </div>
+    <div class="top-info">
+      <div class="ti ti-addr"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
+      <div class="ti ti-email"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+      <div class="ti ti-phone"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
+      <div class="ti ti-social social-icons">
+         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">vaarg</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html"><i class="fa-solid fa-house"></i>Home</a></li>
+      <li><a href="about.html" class="active"><i class="fa-solid fa-circle-info"></i>About</a></li>
+      <li><a href="service.html"><i class="fa-solid fa-briefcase"></i>Services</a></li>
+      <li><a href="training.html"><i class="fa-solid fa-graduation-cap"></i>Training</a></li>
+      <li><a href="careers.html"><i class="fa-solid fa-users"></i>Careers</a></li>
+      <li><a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="page-hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-bolt"></i>
+        Welcome to &nbsp;<strong>Vaarg</strong>
+      </div>
+
+      <h1>We Are a True <span>World-Class</span><br>IT Solutions Company</h1>
+
+      <p class="hero-sub">
+        Empowering businesses globally with expert technology, skilled professionals,
+        and end-to-end delivery — one solution at a time.
+      </p>
+
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span style="color:#f1f5f9;font-weight:600;">About Us</span>
+      </div>
+    </div>
+
+    <!-- Stats strip at bottom of hero — training page style -->
+    <div class="hero-stats">
+      <div class="hs-item">
+        <div class="hs-num">15<sup>+</sup></div>
+        <div class="hs-lbl">Years Experience</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num">500<sup>+</sup></div>
+        <div class="hs-lbl">Projects Delivered</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num">98<sup>%</sup></div>
+        <div class="hs-lbl">Client Satisfaction</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num">40<sup>+</sup></div>
+        <div class="hs-lbl">Countries Served</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT INTRO -->
+  <section class="about-intro">
+    <div class="inner">
+      <div class="intro-image">
+        <img src="src/img/about img.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80'"
+             alt="Vaarg team collaborating"/>
+        <div class="img-badge"><i class="fa-solid fa-globe"></i> Global IT Partner</div>
+      </div>
+      <div class="intro-content">
+        <span class="section-tag">Who We Are</span>
+        <h2>A True World-Class IT Solutions Company</h2>
+        <p>Vaarg is a true-to-definition world-class company providing IT solutions globally. Our experience with all sizes of clients has led us to grow as a strong team with skilled, experienced IT experts.</p>
+        <p>Our staff's expertise is proven in our customization of web development, blending open source as well as Microsoft's .NET platforms to deliver custom interactive solutions for you. We are experts at customizing enterprise-level content management systems, full-scale eCommerce systems, social networking &amp; web portals and much more.</p>
+        <p>Whether you need a specific expert or a team with diverse technology skills, we can provide you with the most suitable solution.</p>
+        <div class="highlight-grid">
+          <div class="highlight-item"><i class="fa-solid fa-code"></i><span>Web &amp; App Development</span></div>
+          <div class="highlight-item"><i class="fa-solid fa-server"></i><span>Enterprise CMS &amp; eCommerce</span></div>
+          <div class="highlight-item"><i class="fa-solid fa-users"></i><span>Diverse IT Expert Pool</span></div>
+          <div class="highlight-item"><i class="fa-solid fa-globe"></i><span>Global Client Portfolio</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars-section">
+    <div class="pillars-header">
+      <span class="section-tag">What Sets Us Apart</span>
+      <h2>Our Core Strengths</h2>
+      <p>From strategy to execution, Vaarg brings the expertise, process, and people to deliver results that matter.</p>
+    </div>
+
+    <div class="pillar-block">
+      <div class="pb-image">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="A to Z IT Solutions"/>
+        <div class="img-badge"><i class="fa-solid fa-infinity"></i> A to Z</div>
+      </div>
+      <div class="pb-content">
+        <span class="section-tag">Full-Spectrum</span>
+        <h3>A to Z Solutions</h3>
+        <p>Whether you need a complex multi-tier internet system development or custom programming using the latest technologies and industry trends, Vaarg has the required experience and expertise to do it all.</p>
+        <ul class="pb-features">
+          <li><i class="fa-solid fa-check"></i>Multi-tier internet system development</li>
+          <li><i class="fa-solid fa-check"></i>Custom programming with latest technologies</li>
+          <li><i class="fa-solid fa-check"></i>Scalable architecture for any business size</li>
+          <li><i class="fa-solid fa-check"></i>Industry trend-aligned delivery</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pillar-block reverse">
+      <div class="pb-image">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80" alt="End to End Development"/>
+        <div class="img-badge"><i class="fa-solid fa-diagram-project"></i> End-to-End</div>
+      </div>
+      <div class="pb-content">
+        <span class="section-tag">Development Process</span>
+        <h3>End to End Development Services</h3>
+        <p>At Vaarg we support an end-to-end development process — from defining requirements and specification, architecture design, coding, testing and validation, to product maintenance and support.</p>
+        <ul class="pb-features">
+          <li><i class="fa-solid fa-check"></i>Requirements &amp; specification definition</li>
+          <li><i class="fa-solid fa-check"></i>Architecture design &amp; coding</li>
+          <li><i class="fa-solid fa-check"></i>Testing, validation &amp; QA</li>
+          <li><i class="fa-solid fa-check"></i>Post-launch maintenance &amp; support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pillar-block">
+      <div class="pb-image">
+        <img src="src/img/ab1 image.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80'"
+             alt="Quality Standards"/>
+        <div class="img-badge"><i class="fa-solid fa-award"></i> Quality</div>
+      </div>
+      <div class="pb-content">
+        <span class="section-tag">Our Standards</span>
+        <h3>Uncompromising Quality Standards</h3>
+        <p>Vaarg's Quality Initiatives are based on a 3Q approach: Quality Personnel, Quality Process, and Quality Communications. Each project is under constant control of a dedicated QA department.</p>
+        <ul class="pb-features">
+          <li><i class="fa-solid fa-check"></i>Dedicated QA department on every project</li>
+          <li><i class="fa-solid fa-check"></i>3Q framework: Personnel, Process, Communication</li>
+          <li><i class="fa-solid fa-check"></i>Phase-by-phase monitoring &amp; review</li>
+          <li><i class="fa-solid fa-check"></i>Transparent reporting &amp; client sign-off</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pillar-block reverse">
+      <div class="pb-image">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80" alt="Expert IT Team"/>
+        <div class="img-badge"><i class="fa-solid fa-users-gear"></i> Our Team</div>
+      </div>
+      <div class="pb-content">
+        <span class="section-tag">Expert People</span>
+        <h3>Skillful Pool of IT Professionals</h3>
+        <p>Whether you need a top-notch expert with specific knowledge or a team with diverse technology skills and domain expertise, Vaarg has a pool of proficient IT professionals ready to deliver.</p>
+        <ul class="pb-features">
+          <li><i class="fa-solid fa-check"></i>Business analysts &amp; project managers</li>
+          <li><i class="fa-solid fa-check"></i>Software architects &amp; developers</li>
+          <li><i class="fa-solid fa-check"></i>QA &amp; testing specialists</li>
+          <li><i class="fa-solid fa-check"></i>Cross-domain knowledge database</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="team-cta">
+    <span class="section-tag">Get Started</span>
+    <h2>Ready to Work with a World-Class Team?</h2>
+    <p>Let's talk about your project. Our experts are ready to help you find the right solution for your business goals.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="cta-btn primary">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="service.html" class="cta-btn outline">View Services</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col footer-brand">
+        <span class="footer-logo">vaarg</span>
+        <p>Empowering companies with world-class IT solutions, expert consulting, and future-ready training — built for modern businesses that scale.</p>
+        <div class="footer-socials">
+           <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-angle-right"></i>Home</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-angle-right"></i>About Us</a></li>
+          <li><a href="service.html"><i class="fa-solid fa-angle-right"></i>Services</a></li>
+          <li><a href="training.html"><i class="fa-solid fa-angle-right"></i>Training</a></li>
+          <li><a href="careers.html"><i class="fa-solid fa-angle-right"></i>Careers</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>IT Consulting</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Cloud &amp; DevOps</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Custom Development</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Cybersecurity</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Managed Support</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Corporate Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-list">
+          <div class="fc-item"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
+          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+          <div class="fc-item"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
+        </div>
+        <div class="footer-newsletter">
+          <p>Subscribe to our newsletter</p>
+          <div class="nl-form">
+            <input type="email" placeholder="Your email address" aria-label="Email"/>
+            <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 <strong>Vaarg</strong>. All Rights Reserved.</span>
+      <span>Designed with <i class="fa-solid fa-heart" style="color:var(--accent)"></i> by Vaarg Team</span>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <script>
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+      if (open) {
+        mobileMenu.style.display = 'block';
+        requestAnimationFrame(() => mobileMenu.classList.add('open'));
+      } else {
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+    }));
+
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+      }
+    });
+
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 400));
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+
+</body>
+</html>

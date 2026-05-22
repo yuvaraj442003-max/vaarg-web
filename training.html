@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Training — Vaarg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:       #0ea5e9;
+      --accent-dark:  #0369a1;
+      --accent-light: #e0f2fe;
+      --gold:         #f59e0b;
+      --dark:         #0b1120;
+      --dark-2:       #1e293b;
+      --text-muted:   #64748b;
+      --white:        #ffffff;
+      --bg:           #f8fafc;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+    /* ══ TOPBAR ══ */
+    .topbar {
+      background: var(--dark);
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 80px;           /* ✅ reduced height */
+      font-size: 12px;
+      gap: 1rem;
+    }
+
+    /* ── Logo inside topbar ── */
+    .topbar .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .topbar .logo img {
+      height: 60px;           /* ✅ reduced logo height */
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .top-info {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .top-info > div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-info i {
+      color: var(--accent);
+      font-size: 11px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 7px;
+    }
+    .social-icons a {
+      color: #94a3b8;
+      font-size: 11px;
+      width: 25px;
+      height: 25px;
+      border: 1px solid #334155;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .social-icons a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 1px 0 #e2e8f0;
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 60px;
+    }
+    .nav-logo {
+      font-size: 21px; font-weight: 800; color: var(--accent);
+      text-decoration: none; letter-spacing: -0.5px;
+      text-transform: lowercase; display: none;
+    }
+    .nav-links { list-style: none; display: flex; align-items: center; }
+    .nav-links li a {
+      display: flex; align-items: center;
+      padding: 1.1rem 1.15rem;
+      text-decoration: none; color: #475569;
+      font-size: 13.5px; font-weight: 500;
+      white-space: nowrap; transition: color 0.2s; position: relative;
+    }
+    .nav-links li a::after {
+      content: ''; position: absolute; bottom: 0;
+      left: 1.15rem; right: 1.15rem; height: 2px;
+      background: var(--accent); transform: scaleX(0); transition: transform 0.25s;
+    }
+    .nav-links li a:hover::after,
+    .nav-links li a.active::after { transform: scaleX(1); }
+    .nav-links li a.active,
+    .nav-links li a:hover { color: var(--accent); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none; background: none;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    .hamburger:hover { background: var(--accent-light); }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--dark-2); border-radius: 2px; transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 60px; left: 0; right: 0;
+      background: #fff;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      z-index: 199; border-top: 1px solid #e2e8f0;
+      padding: 0.5rem 0 1rem;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .mobile-menu.open {
+      display: block; opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu ul li a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.75rem 5%; font-size: 14px; font-weight: 500;
+      color: #475569; text-decoration: none; transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .mobile-menu ul li a:hover,
+    .mobile-menu ul li a.active {
+      color: var(--accent); background: var(--accent-light); border-left-color: var(--accent);
+    }
+    .mobile-menu ul li a i { font-size: 13px; width: 18px; text-align: center; }
+
+    /* ══════════════════════════════════════
+       PAGE HERO  — careers-style full bleed
+    ══════════════════════════════════════ */
+    .page-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 5% 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Layer 1 — photo */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80')
+        center / cover no-repeat;
+    }
+    /* Layer 2 — gradient overlay */
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        160deg,
+        rgba(11,17,32,0.78) 0%,
+        rgba(3,105,161,0.45) 50%,
+        rgba(11,17,32,0.72) 100%
+      );
+    }
+    /* Layer 3 — subtle grid */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 2;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.06) 1px, transparent 1px);
+      background-size: 58px 58px;
+    }
+
+    .page-hero-content { position: relative; z-index: 3; max-width: 820px; }
+
+    /* Badge */
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,165,233,0.18);
+      border: 1px solid rgba(14,165,233,0.45);
+      color: #7dd3fc; font-size: 12.5px; font-weight: 600;
+      padding: 7px 20px; border-radius: 100px;
+      margin-bottom: 1.6rem; letter-spacing: 0.5px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-badge i { color: var(--accent); font-size: 11px; }
+
+    /* Headline */
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 800; color: #f1f5f9;
+      letter-spacing: -1.5px; line-height: 1.12;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+    }
+    .page-hero h1 .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: #cbd5e1; line-height: 1.8;
+      max-width: 600px; margin: 0 auto 2.4rem;
+    }
+
+    /* CTA buttons */
+    .hero-btns {
+      display: flex; gap: 14px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 5rem;
+    }
+    .hbtn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 0.85rem 2.2rem; border-radius: 10px;
+      font-size: 14.5px; font-weight: 700;
+      text-decoration: none; transition: all 0.25s;
+      letter-spacing: 0.2px;
+    }
+    .hbtn.primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 6px 28px rgba(14,165,233,0.45);
+    }
+    .hbtn.primary:hover { background: var(--accent-dark); transform: translateY(-3px); box-shadow: 0 10px 32px rgba(14,165,233,0.5); }
+    .hbtn.outline {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: #f1f5f9; backdrop-filter: blur(6px);
+    }
+    .hbtn.outline:hover { background: rgba(255,255,255,0.16); transform: translateY(-3px); }
+
+    /* ── STATS STRIP — pinned to hero bottom ── */
+    .hero-stats {
+      position: relative; z-index: 3;
+      width: 100%; max-width: 900px;
+      background: rgba(15,23,42,0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(14,165,233,0.18);
+      border-radius: 18px 18px 0 0;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      padding: 2rem 1rem;
+      margin-top: auto;
+    }
+    .hs-item {
+      text-align: center; position: relative;
+    }
+    .hs-item:not(:last-child)::after {
+      content: ''; position: absolute;
+      right: 0; top: 50%; transform: translateY(-50%);
+      height: 44px; width: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    .hs-num {
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--accent); line-height: 1; letter-spacing: -1px;
+    }
+    .hs-num sup { font-size: 1rem; color: var(--gold); }
+    .hs-lbl {
+      font-size: 11px; color: #64748b;
+      text-transform: uppercase; letter-spacing: 2px; margin-top: 6px;
+    }
+
+    /* ══════════════════════════════════════
+       SHARED SECTION TAG
+    ══════════════════════════════════════ */
+    .section-tag {
+      display: inline-block; color: var(--accent);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 1rem;
+      padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent-light);
+    }
+
+    /* ══════════════════════════════════════
+       INTRO STRIP
+    ══════════════════════════════════════ */
+    .training-intro {
+      background: #fff; padding: 4.5rem 5%; text-align: center;
+    }
+    .training-intro .inner { max-width: 740px; margin: 0 auto; }
+    .training-intro h2 {
+      font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800;
+      color: var(--dark); letter-spacing: -0.5px; margin-bottom: 1rem;
+    }
+    .training-intro p {
+      font-size: 0.96rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 0.9rem;
+      text-align: justify;
+    }
+
+    /* ══════════════════════════════════════
+       TRAINING BLOCKS
+    ══════════════════════════════════════ */
+    .training-section { padding: 3rem 5% 6rem; background: var(--bg); }
+
+    .tr-block {
+      max-width: 1200px; margin: 0 auto 6rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4.5rem; align-items: start;
+    }
+    .tr-block:last-child { margin-bottom: 0; }
+    .tr-block.reverse { direction: rtl; }
+    .tr-block.reverse > * { direction: ltr; }
+
+    /* IMAGE */
+    .tr-image { position: relative; border-radius: 16px; overflow: hidden; }
+    .tr-image img {
+      width: 100%; height: 420px; object-fit: cover;
+      border-radius: 16px; display: block;
+      transition: transform 0.5s ease;
+    }
+    .tr-block:hover .tr-image img { transform: scale(1.04); }
+    .tr-image .img-badge {
+      position: absolute; bottom: 20px; left: 20px;
+      background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 700;
+      padding: 8px 16px; border-radius: 8px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tr-image::before {
+      content: ''; position: absolute;
+      top: -12px; left: -12px; width: 80px; height: 80px;
+      border-top: 3px solid var(--accent);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px 0 0 0; pointer-events: none; z-index: 1;
+    }
+    .tr-image .tr-num {
+      position: absolute; top: 20px; right: 20px;
+      width: 48px; height: 48px;
+      background: var(--dark); color: var(--accent);
+      font-size: 1.1rem; font-weight: 800;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+
+    /* CONTENT */
+    .tr-content h2 {
+      font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 800;
+      color: var(--dark); line-height: 1.22;
+      margin-bottom: 1rem; letter-spacing: -0.4px;
+    }
+    .tr-content p {
+      font-size: 0.93rem; color: var(--text-muted);
+      line-height: 1.85; margin-bottom: 1rem; text-align: justify;
+    }
+    .tr-content h4 {
+      font-size: 0.82rem; font-weight: 700; color: var(--dark);
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin: 1.4rem 0 0.7rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tr-list {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 10px; margin-bottom: 1.8rem;
+    }
+    .tr-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.88rem; color: var(--dark);
+      font-weight: 500; line-height: 1.5;
+    }
+    .tr-list li i {
+      width: 20px; height: 20px; flex-shrink: 0;
+      background: var(--accent-light); color: var(--accent);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 10px; margin-top: 1px;
+    }
+
+    .channel-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 1.2rem 0 1.8rem;
+    }
+    .ch-pill {
+      background: var(--dark); color: #94a3b8;
+      font-size: 12px; font-weight: 500; padding: 7px 14px;
+      border-radius: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .ch-pill i { color: var(--accent); font-size: 11px; }
+
+    .course-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin: 1.2rem 0 1.8rem;
+    }
+    .course-card {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 10px; padding: 0.85rem 1rem;
+      display: flex; align-items: center; gap: 10px;
+      transition: all 0.22s; cursor: default;
+    }
+    .course-card:hover {
+      border-color: var(--accent-light);
+      box-shadow: 0 4px 18px rgba(14,165,233,0.1);
+      transform: translateY(-2px);
+    }
+    .course-card .cc-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--accent-light); color: var(--accent);
+      border-radius: 8px; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .course-card .cc-name {
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--dark); line-height: 1.3;
+    }
+    .course-card .cc-label {
+      font-size: 10px; color: #94a3b8;
+      font-weight: 500; margin-top: 1px;
+    }
+    .open-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #dcfce7; color: #15803d;
+      font-size: 10px; font-weight: 700;
+      padding: 3px 9px; border-radius: 100px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-left: auto; flex-shrink: 0;
+    }
+    .open-badge i { font-size: 8px; }
+
+    .sb-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.3px;
+      transition: gap 0.2s;
+    }
+    .sb-link:hover { gap: 12px; }
+
+    .tr-divider {
+      max-width: 1200px; margin: 0 auto 6rem;
+      height: 1px; background: #e2e8f0;
+    }
+
+    /* ══════════════════════════════════════
+       CTA
+    ══════════════════════════════════════ */
+    .team-cta { background: #fff; padding: 5rem 5%; text-align: center; }
+    .team-cta h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800;
+      color: var(--dark); letter-spacing: -0.5px; margin-bottom: 0.8rem;
+    }
+    .team-cta p {
+      font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;
+      max-width: 560px; margin: 0 auto 2rem;
+    }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.8rem 2rem; border-radius: 8px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .cta-btn.primary { background: var(--accent); color: #fff; }
+    .cta-btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .cta-btn.outline { border: 1.5px solid var(--accent); color: var(--accent); background: transparent; }
+    .cta-btn.outline:hover { background: var(--accent-light); }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    .footer { background: var(--dark); color: #94a3b8; font-size: 0.9rem; }
+
+    .footer-top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+      gap: 3rem; padding: 4.5rem 5%;
+      border-bottom: 1px solid #1e293b;
+      max-width: 1300px; margin: 0 auto;
+    }
+    .footer-logo {
+      font-size: 26px; font-weight: 800; color: var(--accent);
+      letter-spacing: -0.5px; margin-bottom: 1rem;
+      text-transform: lowercase; display: block;
+    }
+    .footer-brand p {
+      line-height: 1.8; color: #64748b; margin-bottom: 1.4rem; font-size: 0.87rem;
+    }
+    .footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 8px;
+      border: 1px solid #1e293b;
+      display: flex; align-items: center; justify-content: center;
+      color: #64748b; font-size: 13px; text-decoration: none; transition: all 0.25s;
+    }
+    .footer-socials a:hover {
+      background: var(--accent); border-color: var(--accent);
+      color: #fff; transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      color: #f1f5f9; font-size: 0.95rem; font-weight: 700;
+      margin-bottom: 1.4rem; position: relative; padding-bottom: 0.7rem;
+    }
+    .footer-col h4::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 32px; height: 2px; background: var(--accent); border-radius: 2px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      color: #64748b; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.875rem; transition: all 0.2s;
+    }
+    .footer-col ul li a i { font-size: 10px; color: var(--accent); }
+    .footer-col ul li a:hover { color: var(--accent); gap: 12px; }
+
+    .footer-contact-list { display: flex; flex-direction: column; gap: 13px; margin-bottom: 1.6rem; }
+    .fc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; color: #64748b; }
+    .fc-item i { color: var(--accent); margin-top: 3px; font-size: 12px; flex-shrink: 0; }
+
+    .footer-newsletter p { font-size: 0.82rem; color: #64748b; margin-bottom: 0.6rem; }
+    .nl-form { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid #1e293b; }
+    .nl-form input {
+      flex: 1; min-width: 0; background: #0f172a; border: none; outline: none;
+      padding: 0.62rem 0.9rem; font-size: 0.82rem;
+      color: #f1f5f9; font-family: 'Poppins', sans-serif;
+    }
+    .nl-form input::placeholder { color: #334155; }
+    .nl-form button {
+      background: var(--accent); border: none; padding: 0 1rem;
+      color: #fff; cursor: pointer; font-size: 12px;
+      flex-shrink: 0; transition: background 0.2s;
+    }
+    .nl-form button:hover { background: var(--accent-dark); }
+
+    /* Badges row */
+    .footer-badges {
+      max-width: 1300px; margin: 0 auto;
+      padding: 1.8rem 5%;
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+      border-bottom: 1px solid #1e293b;
+    }
+    .footer-badges .badge-label {
+      font-size: 11px; color: #334155; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.5px;
+    }
+    .badge-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: #1e293b; border-radius: 6px;
+      padding: 5px 11px; font-size: 11px;
+      color: #94a3b8; font-weight: 500;
+      border: 1px solid #334155;
+    }
+    .badge-chip i { color: var(--accent); font-size: 11px; }
+
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.3rem 5%; font-size: 0.82rem; color: #475569;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom strong { color: var(--accent); }
+    .footer-bottom-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-bottom-links a { color: #475569; text-decoration: none; font-size: 12px; transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--accent); }
+
+    /* Back to top */
+    .back-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 44px; height: 44px;
+      background: var(--accent); color: #fff;
+      border-radius: 10px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; box-shadow: 0 4px 20px rgba(14,165,233,0.4);
+      opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 300;
+    }
+    .back-top.visible { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--accent-dark); transform: translateY(-3px); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 900px) {
+      .top-info .ti:not(.ti-social) { display: none; }
+      .hamburger { display: flex; }
+      .nav-logo { display: block; }
+      .nav-links { display: none; }
+
+      .page-hero { min-height: auto; padding: 5rem 5% 0; }
+      .hero-btns { margin-bottom: 3rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); border-radius: 14px 14px 0 0; }
+      .hs-item:nth-child(2)::after { display: none; }
+
+      .tr-block, .tr-block.reverse {
+        grid-template-columns: 1fr; direction: ltr; gap: 2rem; margin-bottom: 4rem;
+      }
+      .tr-block.reverse > * { direction: ltr; }
+      .tr-image img { height: 260px; }
+      .tr-image::before { display: none; }
+      .tr-divider { margin-bottom: 4rem; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5%; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .page-hero { padding: 4rem 4% 0; }
+      .page-hero h1 { font-size: 2rem; letter-spacing: -0.5px; }
+      .hero-sub { font-size: 0.9rem; }
+      .hero-badge { font-size: 11.5px; padding: 5px 14px; }
+      .hero-btns { gap: 10px; margin-bottom: 2.5rem; }
+      .hbtn { padding: 0.75rem 1.6rem; font-size: 13.5px; }
+
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .hs-num { font-size: 1.8rem; }
+      .hs-lbl { font-size: 10px; }
+
+      .training-intro { padding: 3rem 4%; }
+      .training-section { padding: 2rem 4% 4rem; }
+      .tr-image img { height: 220px; }
+
+      .course-grid { grid-template-columns: 1fr; }
+
+      .team-cta { padding: 3.5rem 4%; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .cta-btn { width: 100%; max-width: 300px; justify-content: center; }
+
+      .footer-top { grid-template-columns: 1fr; padding: 2.5rem 4%; gap: 2rem; }
+      .footer-brand { grid-column: auto; }
+      .footer-badges { padding: 1.4rem 4%; gap: 0.7rem; }
+      .footer-bottom { flex-direction: column; text-align: center; padding: 1rem 4%; }
+      .footer-bottom-links { justify-content: center; gap: 1rem; }
+
+      .back-top { bottom: 16px; right: 16px; width: 38px; height: 38px; }
+    }
+
+    @media (max-width: 400px) {
+      .page-hero h1 { font-size: 1.7rem; }
+      .hero-stats { gap: 0.5rem; padding: 1.5rem 0.5rem; }
+      .hs-num { font-size: 1.6rem; }
+      .section-tag { font-size: 10.5px; letter-spacing: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ TOPBAR ══ -->
+  <div class="topbar">
+     <div class="logo">
+    <img src="src/img/logo.png" alt="Vaarg Logo">
+  </div>
+    <div class="top-info">
+      <div class="ti ti-addr"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
+      <div class="ti ti-email"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+      <div class="ti ti-phone"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
+      <div class="ti ti-social social-icons">
+         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">vaarg</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="training.html" class="active">Training</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══ MOBILE DRAWER ══ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html"><i class="fa-solid fa-house"></i>Home</a></li>
+      <li><a href="about.html"><i class="fa-solid fa-circle-info"></i>About</a></li>
+      <li><a href="service.html"><i class="fa-solid fa-briefcase"></i>Services</a></li>
+      <li><a href="training.html" class="active"><i class="fa-solid fa-graduation-cap"></i>Training</a></li>
+      <li><a href="careers.html"><i class="fa-solid fa-users"></i>Careers</a></li>
+      <li><a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ══ PAGE HERO — careers-style full viewport ══ -->
+  <section class="page-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+
+    <div class="page-hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-bolt"></i>
+        Learn &amp; Grow &nbsp;—&nbsp; <strong>Vaarg Training</strong>
+      </div>
+
+      <h1>
+        We will transform you into<br>
+        <span class="accent">an IT professional</span>
+      </h1>
+
+      <p class="hero-sub">
+        Specially designed intensive programs and continuing education
+        that bridge the gap between academic knowledge and real-world
+        industry demands — one engineer at a time.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#courses" class="hbtn primary">
+          Explore Courses <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="contact.html" class="hbtn outline">
+          Talk to an Advisor
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats strip pinned to hero bottom -->
+    <div class="hero-stats">
+      <div class="hs-item">
+        <div class="hs-num">9<sup>+</sup></div>
+        <div class="hs-lbl">Open Courses</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num">47<sup>day</sup></div>
+        <div class="hs-lbl">Intensive Programs</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num">100<sup>%</sup></div>
+        <div class="hs-lbl">Industry Aligned</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num">500<sup>+</sup></div>
+        <div class="hs-lbl">Professionals Trained</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ INTRO STRIP ══ -->
+  <section class="training-intro">
+    <div class="inner">
+      <span class="section-tag">Learn &amp; Grow</span>
+      <h2>IT Training That Transforms Engineers into Professionals</h2>
+      <p>
+        The importance of Information Technology in the modern marketplace can scarcely be overstated.
+        IT plays a crucial role in coordinating the diverse operations of your organization so it becomes
+        a united, dynamic force.
+      </p>
+      <p>
+        To run this IT-dominated show, you need IT-savvy human capital — a business imperative in
+        today's competitive environment.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ TRAINING BLOCKS ══ -->
+  <section class="training-section" id="courses">
+
+    <!-- ① INTENSIVE PROGRAMS -->
+    <div class="tr-block">
+      <div class="tr-image">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Intensive Training Programs"/>
+        <div class="img-badge"><i class="fa-solid fa-bolt"></i> Intensive Programs</div>
+        
+      </div>
+      <div class="tr-content">
+        <span class="section-tag">Intensive Training</span>
+        <h2>Specially Designed 41 / 47 Day Intensive Programs</h2>
+        <p>
+          Our training modules have been developed to serve the specific needs of individual employees
+          at various stages of development in the organization. Most are specially designed 41/47 day
+          intensive training courses conducted with the objective of transforming engineers from
+          diverse disciplines into skilled IT professionals.
+        </p>
+        <p>
+          Our Faculty &amp; Staff are dedicated and determined to serve you with excellence — qualified
+          professionals with deep industry knowledge and proven expertise committed to prepare you for
+          competencies consistent with your employment endeavors.
+        </p>
+        <h4>Program Highlights</h4>
+        <ul class="tr-list">
+          <li><i class="fa-solid fa-check"></i>Tailored to individual employee development stages</li>
+          <li><i class="fa-solid fa-check"></i>Engineers from diverse disciplines transformed into IT pros</li>
+          <li><i class="fa-solid fa-check"></i>Faculty with deep industry knowledge &amp; proven expertise</li>
+          <li><i class="fa-solid fa-check"></i>Career &amp; technical programs aligned with employment goals</li>
+          <li><i class="fa-solid fa-check"></i>Practical, hands-on learning methodology</li>
+        </ul>
+        <a href="#" class="sb-link">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="tr-divider"></div>
+
+    <!-- ② CONTINUING EDUCATION -->
+    <div class="tr-block reverse">
+      <div class="tr-image">
+        <img src="https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&w=800&q=80" alt="Continuing Education"/>
+        <div class="img-badge"><i class="fa-solid fa-book-open"></i> Continuing Education</div>
+        
+      </div>
+      <div class="tr-content">
+        <span class="section-tag">Continuing Education</span>
+        <h2>Flexible Learning Across Multiple Channels &amp; Topics</h2>
+        <p>
+          Our continuing education programs cover various topics and can be delivered over a variety
+          of channels — designed to fit the schedule and learning style of every professional, whether
+          they prefer in-person or remote learning.
+        </p>
+        <h4>Delivery Channels</h4>
+        <div class="channel-pills">
+          <div class="ch-pill"><i class="fa-solid fa-chalkboard-user"></i> Classrooms</div>
+          <div class="ch-pill"><i class="fa-solid fa-laptop"></i> Online / Computers</div>
+          <div class="ch-pill"><i class="fa-solid fa-video"></i> Audio / Video</div>
+          <div class="ch-pill"><i class="fa-solid fa-handshake"></i> Contact Sessions</div>
+          <div class="ch-pill"><i class="fa-solid fa-microphone"></i> Seminars</div>
+          <div class="ch-pill"><i class="fa-solid fa-people-group"></i> Conferences &amp; Workshops</div>
+        </div>
+        <h4>What You Gain</h4>
+        <ul class="tr-list">
+          <li><i class="fa-solid fa-check"></i>Up-to-date skills aligned with current industry trends</li>
+          <li><i class="fa-solid fa-check"></i>Flexible scheduling — learn at your own pace</li>
+          <li><i class="fa-solid fa-check"></i>Multi-format delivery to suit every learning style</li>
+          <li><i class="fa-solid fa-check"></i>Topics spanning technology, business &amp; leadership</li>
+        </ul>
+        <a href="#" class="sb-link">View Schedule <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="tr-divider"></div>
+
+    <!-- ③ OPEN COURSES -->
+    <div class="tr-block">
+      <div class="tr-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Open Courses"/>
+        <div class="img-badge"><i class="fa-solid fa-circle-dot" style="color:#4ade80"></i> Now Enrolling</div>
+        
+      </div>
+      <div class="tr-content">
+        <span class="section-tag">Current Courses</span>
+        <h2>Open Courses — Enroll Today</h2>
+        <p>
+          These courses are currently open for enrollment. Each program is instructor-led,
+          industry-aligned, and designed to deliver job-ready skills from day one.
+          Seats are limited — secure yours now.
+        </p>
+        <h4>Available Programs</h4>
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-solid fa-database"></i></div>
+            <div><div class="cc-name">Oracle</div><div class="cc-label">Database &amp; ERP</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-solid fa-industry"></i></div>
+            <div><div class="cc-name">SAP</div><div class="cc-label">Enterprise Solutions</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div><div class="cc-name">Business Analysis</div><div class="cc-label">Strategy &amp; Requirements</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-solid fa-cube"></i></div>
+            <div><div class="cc-name">IBM Technologies</div><div class="cc-label">Enterprise Platform</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-brands fa-java"></i></div>
+            <div><div class="cc-name">Java / J2EE</div><div class="cc-label">Backend Programming</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-brands fa-microsoft"></i></div>
+            <div><div class="cc-name">Microsoft Technologies</div><div class="cc-label">.NET &amp; Azure</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-solid fa-server"></i></div>
+            <div><div class="cc-name">SQL Server / Oracle DBA</div><div class="cc-label">Database Administration</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card">
+            <div class="cc-icon"><i class="fa-solid fa-warehouse"></i></div>
+            <div><div class="cc-name">Data Warehousing</div><div class="cc-label">BI &amp; Analytics</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+          <div class="course-card" style="grid-column: span 2;">
+            <div class="cc-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <div><div class="cc-name">QA Testing</div><div class="cc-label">Quality Assurance &amp; Test Engineering</div></div>
+            <div class="open-badge"><i class="fa-solid fa-circle"></i> Open</div>
+          </div>
+        </div>
+        <a href="#" class="sb-link">Register for a Course <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="team-cta">
+    <span class="section-tag">Get Started</span>
+    <h2>Ready to Advance Your IT Career?</h2>
+    <p>
+      Speak with our training advisors to find the right program for your goals —
+      whether you're just starting out or upskilling for the next level.
+    </p>
+    <div class="cta-btns">
+      <a href="contact.html" class="cta-btn primary">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="service.html" class="cta-btn outline">Our Services</a>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-top-bar"></div>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <span class="footer-logo">vaarg</span>
+        <p>Empowering IT professionals through world-class training programs. We bridge the gap between academic knowledge and real-world industry demands — one engineer at a time.</p>
+        <div class="footer-socials">
+           <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-angle-right"></i>Home</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-angle-right"></i>About Us</a></li>
+          <li><a href="service.html"><i class="fa-solid fa-angle-right"></i>Services</a></li>
+          <li><a href="training.html"><i class="fa-solid fa-angle-right"></i>Training</a></li>
+          <li><a href="careers.html"><i class="fa-solid fa-angle-right"></i>Careers</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i>Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Courses</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Oracle &amp; SAP</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Java / J2EE</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Microsoft .NET</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Business Analysis</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>Data Warehousing</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i>QA Testing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-list">
+          <div class="fc-item"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
+          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+          <div class="fc-item"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
+        </div>
+        <div class="footer-newsletter">
+          <p>Get updates on new courses &amp; training schedules</p>
+          <div class="nl-form">
+            <input type="email" placeholder="Your email address" aria-label="Email"/>
+            <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Badges -->
+    <div class="footer-badges">
+      <span class="badge-label">Certified &amp; Trusted</span>
+      <div class="badge-chip"><i class="fa-solid fa-shield-halved"></i> ISO Certified</div>
+      <div class="badge-chip"><i class="fa-solid fa-award"></i> Industry Recognized</div>
+      <div class="badge-chip"><i class="fa-brands fa-microsoft"></i> Microsoft Partner</div>
+      <div class="badge-chip"><i class="fa-solid fa-graduation-cap"></i> Oracle Academy</div>
+      <div class="badge-chip"><i class="fa-solid fa-star"></i> 500+ Trained</div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 <strong>Vaarg</strong>. All Rights Reserved. Designed with <i class="fa-solid fa-heart" style="color:#ef4444;font-size:10px;"></i> for IT professionals.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <script>
+    /* ── Hamburger ── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+      if (open) {
+        mobileMenu.style.display = 'block';
+        requestAnimationFrame(() => mobileMenu.classList.add('open'));
+      } else {
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+    }));
+
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+      }
+    });
+
+    /* ── Back to top ── */
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 400));
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Newsletter ── */
+    document.querySelector('.nl-form button').addEventListener('click', () => {
+      const inp = document.querySelector('.nl-form input');
+      if (inp.value && inp.value.includes('@')) {
+        inp.value = '';
+        inp.placeholder = '✓ Subscribed! Thank you.';
+        setTimeout(() => { inp.placeholder = 'Your email address'; }, 3000);
+      } else {
+        inp.style.borderColor = '#ef4444';
+        setTimeout(() => { inp.style.borderColor = ''; }, 2000);
+      }
+    });
+  </script>
+
+</body>
+</html>
