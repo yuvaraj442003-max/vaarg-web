@@ -49,6 +49,9 @@
       display: block;
       object-fit: contain;
     }
+    
+
+    
 
     .top-info {
       display: flex;
@@ -184,7 +187,7 @@
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
       background:
-        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80')
+        url('src/img/train img.png')
         center / cover no-repeat;
     }
     /* Layer 2 — gradient overlay */
@@ -260,36 +263,22 @@
     }
     .hbtn.outline:hover { background: rgba(255,255,255,0.16); transform: translateY(-3px); }
 
-    /* ── STATS STRIP — pinned to hero bottom ── */
+    /* hero stats */
     .hero-stats {
-      position: relative; z-index: 3;
-      width: 100%; max-width: 900px;
-      background: rgba(15,23,42,0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(14,165,233,0.18);
-      border-radius: 18px 18px 0 0;
-      display: grid; grid-template-columns: repeat(4,1fr);
-      padding: 2rem 1rem;
-      margin-top: auto;
+      position: absolute;
+      bottom: 2.5rem;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
     }
-    .hs-item {
-      text-align: center; position: relative;
-    }
-    .hs-item:not(:last-child)::after {
-      content: ''; position: absolute;
-      right: 0; top: 50%; transform: translateY(-50%);
-      height: 44px; width: 1px;
-      background: rgba(255,255,255,0.1);
-    }
-    .hs-num {
-      font-size: 2.2rem; font-weight: 800;
-      color: var(--accent); line-height: 1; letter-spacing: -1px;
-    }
-    .hs-num sup { font-size: 1rem; color: var(--gold); }
-    .hs-lbl {
-      font-size: 11px; color: #64748b;
-      text-transform: uppercase; letter-spacing: 2px; margin-top: 6px;
-    }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 1.75rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-item .num span { color: var(--accent); }
+    .stat-item .lbl { font-size: 12px; color: #e7eaee; margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); align-self: center; }
 
     /* ══════════════════════════════════════
        SHARED SECTION TAG
@@ -614,6 +603,7 @@
       .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
       .footer-brand { grid-column: 1 / -1; }
     }
+    
 
     @media (max-width: 900px) {
       .top-info .ti:not(.ti-social) { display: none; }
@@ -636,60 +626,96 @@
 
       .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5%; }
       .footer-brand { grid-column: 1 / -1; }
+    } 
+
+    
+    @media (max-width: 768px) {
+    .topbar {
+        display: none !important;
     }
+}
 
     @media (max-width: 640px) {
-      .page-hero { padding: 4rem 4% 0; }
-      .page-hero h1 { font-size: 2rem; letter-spacing: -0.5px; }
-      .hero-sub { font-size: 0.9rem; }
-      .hero-badge { font-size: 11.5px; padding: 5px 14px; }
-      .hero-btns { gap: 10px; margin-bottom: 2.5rem; }
-      .hbtn { padding: 0.75rem 1.6rem; font-size: 13.5px; }
 
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .hs-num { font-size: 1.8rem; }
-      .hs-lbl { font-size: 10px; }
+  .navbar{
+    height:70px;
+    padding:0 20px;
+  }
 
-      .training-intro { padding: 3rem 4%; }
-      .training-section { padding: 2rem 4% 4rem; }
-      .tr-image img { height: 220px; }
+  .nav-logo img{
+    height:42px !important;
+  }
 
-      .course-grid { grid-template-columns: 1fr; }
+  .page-hero{
+    min-height:100vh;
+    padding:100px 20px 40px;
+  }
 
-      .team-cta { padding: 3.5rem 4%; }
-      .cta-btns { flex-direction: column; align-items: center; }
-      .cta-btn { width: 100%; max-width: 300px; justify-content: center; }
+  .page-hero h1{
+    font-size:2rem;
+    line-height:1.2;
+  }
 
-      .footer-top { grid-template-columns: 1fr; padding: 2.5rem 4%; gap: 2rem; }
-      .footer-brand { grid-column: auto; }
-      .footer-badges { padding: 1.4rem 4%; gap: 0.7rem; }
-      .footer-bottom { flex-direction: column; text-align: center; padding: 1rem 4%; }
-      .footer-bottom-links { justify-content: center; gap: 1rem; }
+  .hero-sub{
+    font-size:15px;
+    line-height:1.7;
+  }
 
-      .back-top { bottom: 16px; right: 16px; width: 38px; height: 38px; }
-    }
+  .hero-btns{
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
 
-    @media (max-width: 400px) {
-      .page-hero h1 { font-size: 1.7rem; }
-      .hero-stats { gap: 0.5rem; padding: 1.5rem 0.5rem; }
-      .hs-num { font-size: 1.6rem; }
-      .section-tag { font-size: 10.5px; letter-spacing: 1.5px; }
-    }
+  .hbtn{
+    width:100%;
+    max-width:280px;
+    justify-content:center;
+  }
+
+  .hero-stats{
+    position:relative;
+    bottom:auto;
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+
+  .stat-divider{
+    display:none;
+  }
+
+  .training-intro { padding: 3rem 4%; }
+  .training-section { padding: 2rem 4% 4rem; }
+  .tr-image img { height: 220px; }
+
+  .course-grid { grid-template-columns: 1fr; }
+
+  .footer-top { grid-template-columns: 1fr; padding: 2.5rem 4%; gap: 2rem; }
+
+  .back-top {
+    bottom:16px;
+    right:16px;
+    width:38px;
+    height:38px;
+  }
+}
   </style>
 </head>
 <body>
 
-  <!-- ══ TOPBAR ══ -->
+  <!-- ══ TOPBAR (desktop only) ══ -->
   <div class="topbar">
-     <div class="logo">
-    <img src="src/img/logo.png" alt="Vaarg Logo">
-  </div>
+    <a class="logo" href="index.html">
+      <img src="src/img/logo.png" alt="Vaarg Logo" />
+    </a>
     <div class="top-info">
-      <div class="ti ti-addr"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
-      <div class="ti ti-email"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
-      <div class="ti ti-phone"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
-      <div class="ti ti-social social-icons">
-         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <div><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
+      <div><i class="fa-solid fa-envelope"></i><span>hr@vaarg.com</span></div>
+      <div><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
@@ -698,7 +724,9 @@
 
   <!-- ══ NAVBAR ══ -->
   <nav class="navbar">
-    <a href="index.html" class="nav-logo">vaarg</a>
+    <a href="index.html" class="nav-logo">
+  <img src="src/img/logo.png" alt="Vaarg Logo" style="height:44px; width:auto; display:block; object-fit:contain;">
+</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -757,23 +785,25 @@
       </div>
     </div>
 
-    <!-- Stats strip pinned to hero bottom -->
-    <div class="hero-stats">
-      <div class="hs-item">
-        <div class="hs-num">9<sup>+</sup></div>
-        <div class="hs-lbl">Open Courses</div>
+     <div class="hero-stats">
+      <div class="stat-item">
+        <div class="num">9<span>+</span></div>
+        <div class="lbl">Open Courses</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">47<sup>day</sup></div>
-        <div class="hs-lbl">Intensive Programs</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">47 days<span>+</span></div>
+        <div class="lbl">Intensive Programs</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">100<sup>%</sup></div>
-        <div class="hs-lbl">Industry Aligned</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">100<span>%</span></div>
+        <div class="lbl">Industry Aligned</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">500<sup>+</sup></div>
-        <div class="hs-lbl">Professionals Trained</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">50<span>+</span></div>
+        <div class="lbl">Professional Trained</div>
       </div>
     </div>
   </section>
@@ -959,7 +989,12 @@
     <div class="footer-top">
 
       <div class="footer-col footer-brand">
-        <span class="footer-logo">vaarg</span>
+        <a href="index.html" class="footer-logo-img">
+  <img src="src/img/logo.png"
+     alt="Vaarg Logo"
+     style="height:80px; width:auto;"
+     onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+</a>
         <p>Empowering IT professionals through world-class training programs. We bridge the gap between academic knowledge and real-world industry demands — one engineer at a time.</p>
         <div class="footer-socials">
            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -996,29 +1031,14 @@
         <h4>Contact Us</h4>
         <div class="footer-contact-list">
           <div class="fc-item"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
-          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>hr@vaarg.com</span></div>
           <div class="fc-item"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
         </div>
-        <div class="footer-newsletter">
-          <p>Get updates on new courses &amp; training schedules</p>
-          <div class="nl-form">
-            <input type="email" placeholder="Your email address" aria-label="Email"/>
-            <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
+        
       </div>
 
     </div>
 
-    <!-- Badges -->
-    <div class="footer-badges">
-      <span class="badge-label">Certified &amp; Trusted</span>
-      <div class="badge-chip"><i class="fa-solid fa-shield-halved"></i> ISO Certified</div>
-      <div class="badge-chip"><i class="fa-solid fa-award"></i> Industry Recognized</div>
-      <div class="badge-chip"><i class="fa-brands fa-microsoft"></i> Microsoft Partner</div>
-      <div class="badge-chip"><i class="fa-solid fa-graduation-cap"></i> Oracle Academy</div>
-      <div class="badge-chip"><i class="fa-solid fa-star"></i> 500+ Trained</div>
-    </div>
 
     <div class="footer-bottom">
       <span>&copy; 2025 <strong>Vaarg</strong>. All Rights Reserved. Designed with <i class="fa-solid fa-heart" style="color:#ef4444;font-size:10px;"></i> for IT professionals.</span>

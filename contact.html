@@ -37,22 +37,28 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 5%;
-      height: 80px;           /* ✅ reduced height */
+      height: 80px;
       font-size: 12px;
       gap: 1rem;
     }
 
-    /* ── Logo inside topbar ── */
     .topbar .logo {
       display: flex;
       align-items: center;
       flex-shrink: 0;
     }
     .topbar .logo img {
-      height: 60px;           /* ✅ reduced logo height */
+      height: 60px;
       width: auto;
       display: block;
       object-fit: contain;
+    }
+
+    .topbar .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.5px;
     }
 
     .top-info {
@@ -93,7 +99,7 @@
       color: #fff;
     }
 
-    /* ── NAVBAR ── */
+    /* ══ NAVBAR ══ */
     .navbar {
       background: #fff;
       padding: 0 5%;
@@ -103,7 +109,7 @@
       z-index: 200;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+       margin-left: auto;
     }
 
     .nav-logo {
@@ -114,9 +120,23 @@
       text-transform: lowercase;
       text-decoration: none;
       padding: 1rem 0;
+      display: none; /* hidden on desktop — topbar already shows the logo there */
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Desktop links */
+    .nav-logo img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
     .nav-links {
       list-style: none;
       display: flex;
@@ -152,7 +172,7 @@
     .nav-links li a.active,
     .nav-links li a:hover { color: var(--accent); }
 
-    /* ── HAMBURGER ── */
+    /* ══ HAMBURGER ══ */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -178,76 +198,184 @@
     .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ── MOBILE DRAWER ── */
+    /* ══ MOBILE DRAWER ══ */
     .drawer {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
+      width: 280px;
+      height: 100vh;
       background: #fff;
-      z-index: 190;
-      transform: translateY(-110%);
-      transition: transform 0.42s cubic-bezier(.4,0,.2,1);
-      box-shadow: 0 16px 48px rgba(15,23,42,0.14);
-      padding-top: 130px; /* topbar (~42px) + navbar (~58px) + gap */
-      border-radius: 0 0 24px 24px;
+      z-index: 300;
+      transform: translateX(-100%);
+      transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+      box-shadow: 4px 0 32px rgba(15,23,42,0.18);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
     }
 
-    .drawer.open { transform: translateY(0); }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      background: var(--dark);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .drawer-close:hover {
+      background: rgba(14,165,233,0.2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     .drawer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      padding: 0.5rem 0 0.5rem;
+      padding: 0.75rem 0;
+      flex: 1;
     }
 
     .drawer-links li {
       opacity: 0;
-      transform: translateX(-18px);
-      transition: opacity 0.3s, transform 0.3s;
+      transform: translateX(-16px);
+      transition: opacity 0.28s, transform 0.28s;
     }
 
-    .drawer.open .drawer-links li:nth-child(1) { opacity:1; transform:none; transition-delay:0.07s; }
-    .drawer.open .drawer-links li:nth-child(2) { opacity:1; transform:none; transition-delay:0.12s; }
-    .drawer.open .drawer-links li:nth-child(3) { opacity:1; transform:none; transition-delay:0.17s; }
-    .drawer.open .drawer-links li:nth-child(4) { opacity:1; transform:none; transition-delay:0.22s; }
-    .drawer.open .drawer-links li:nth-child(5) { opacity:1; transform:none; transition-delay:0.27s; }
-    .drawer.open .drawer-links li:nth-child(6) { opacity:1; transform:none; transition-delay:0.32s; }
+    .drawer.open .drawer-links li:nth-child(1) { opacity:1; transform:none; transition-delay:0.06s; }
+    .drawer.open .drawer-links li:nth-child(2) { opacity:1; transform:none; transition-delay:0.10s; }
+    .drawer.open .drawer-links li:nth-child(3) { opacity:1; transform:none; transition-delay:0.14s; }
+    .drawer.open .drawer-links li:nth-child(4) { opacity:1; transform:none; transition-delay:0.18s; }
+    .drawer.open .drawer-links li:nth-child(5) { opacity:1; transform:none; transition-delay:0.22s; }
+    .drawer.open .drawer-links li:nth-child(6) { opacity:1; transform:none; transition-delay:0.26s; }
 
     .drawer-links li a {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.5rem;
+      gap: 12px;
+      padding: 0.85rem 1.5rem;
       font-size: 14px;
       font-weight: 600;
       color: #475569;
       text-decoration: none;
-      border-bottom: 1px solid #f1f5f9;
-      transition: color 0.2s, background 0.2s;
+      border-left: 3px solid transparent;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      margin: 1px 0;
     }
 
-    .drawer-links li a .arrow-icon { font-size: 10px; color: #cbd5e1; transition: color 0.2s; }
-    .drawer-links li a:hover, .drawer-links li a.active { color: var(--accent); background: #f0f9ff; }
-    .drawer-links li a:hover .arrow-icon, .drawer-links li a.active .arrow-icon { color: var(--accent); }
+    .drawer-links li a .nav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #64748b;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
 
-    .drawer-links li a.active::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
+    .drawer-links li a .link-arrow {
+      margin-left: auto;
+      font-size: 10px;
+      color: #cbd5e1;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .drawer-links li a:hover {
+      color: var(--accent);
+      background: #f0f9ff;
+      border-left-color: var(--accent);
+    }
+
+    .drawer-links li a:hover .nav-icon {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .drawer-links li a:hover .link-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .drawer-links li a.active {
+      color: var(--accent);
+      background: #f0f9ff;
+      border-left-color: var(--accent);
+    }
+
+    .drawer-links li a.active .nav-icon {
       background: var(--accent);
-      border-radius: 50%;
-      margin-right: 10px;
+      color: #fff;
+    }
+
+    .drawer-links li a.active .link-arrow { color: var(--accent); }
+
+    .drawer-contact {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s 0.3s, transform 0.3s 0.3s;
+    }
+
+    .drawer.open .drawer-contact {
+      opacity: 1;
+      transform: none;
+    }
+
+    .drawer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.5rem 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .drawer-contact-item i {
+      color: var(--accent);
+      font-size: 11px;
+      width: 16px;
     }
 
     .drawer-socials {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       padding: 1rem 1.5rem 1.5rem;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
       opacity: 0;
-      transition: opacity 0.3s 0.36s;
+      transition: opacity 0.3s 0.34s;
     }
 
     .drawer.open .drawer-socials { opacity: 1; }
@@ -255,7 +383,7 @@
     .drawer-socials a {
       width: 36px;
       height: 36px;
-      border-radius: 50%;
+      border-radius: 8px;
       border: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
@@ -272,83 +400,153 @@
       color: #fff;
     }
 
-    /* ── OVERLAY ── */
+    /* ══ OVERLAY ══ */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15,23,42,0.45);
-      z-index: 180;
+      background: rgba(15,23,42,0.5);
+      z-index: 280;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s;
-      backdrop-filter: blur(2px);
+      transition: opacity 0.35s;
+      backdrop-filter: blur(3px);
     }
 
     .overlay.show { opacity: 1; pointer-events: all; }
 
-    /* ── PAGE HERO BANNER ── */
+    /* ══ PAGE HERO BANNER ══ */
     .page-banner {
-      background: var(--dark);
       position: relative;
-      padding: 4.5rem 5%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       text-align: center;
     }
 
-    .page-banner::before {
-      content: '';
+    .page-banner .banner-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 30% 50%, rgba(14,165,233,0.2) 0%, transparent 65%),
-                  radial-gradient(ellipse at 75% 30%, rgba(14,165,233,0.1) 0%, transparent 55%);
+      background-image: url('src/img/contact\ img1.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
     }
 
-    /* Animated grid lines */
-    .page-banner::after {
-      content: '';
+    .page-banner .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10, 17, 32, 0.82) 0%,
+        rgba(10, 17, 32, 0.70) 50%,
+        rgba(3, 105, 161, 0.45) 100%
+      );
+    }
+
+    .page-banner .banner-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(14,165,233,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(14,165,233,0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(rgba(14,165,233,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.07) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .page-banner .banner-glow {
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(14,165,233,0.18) 0%, transparent 70%);
+      border-radius: 50%;
     }
 
     .page-banner .banner-inner {
       position: relative;
       z-index: 2;
+      padding: 0 5%;
     }
 
+    .banner-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14,165,233,0.15);
+      border: 1px solid rgba(14,165,233,0.3);
+      border-radius: 50px;
+      padding: 5px 16px;
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .banner-eyebrow i { font-size: 9px; color: var(--accent); }
+
     .page-banner h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
       font-weight: 800;
       color: #f1f5f9;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.7rem;
-      animation: fadeUp 0.7s ease both;
+      letter-spacing: -1px;
+      margin-bottom: 0.8rem;
+      line-height: 1.1;
+      animation: fadeUp 0.7s 0.1s ease both;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
     }
 
     .page-banner h1 span { color: var(--accent); }
+
+    .page-banner .banner-desc {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      max-width: 480px;
+      margin: 0 auto 1.6rem;
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.18s ease both;
+    }
 
     .breadcrumb {
       display: flex;
       align-items: center;
       gap: 8px;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #64748b;
-      animation: fadeUp 0.7s 0.15s ease both;
+      animation: fadeUp 0.7s 0.24s ease both;
     }
 
-    .breadcrumb a { color: var(--accent); text-decoration: none; }
-    .breadcrumb i { font-size: 10px; }
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover { color: #7dd3fc; }
+    .breadcrumb i { font-size: 9px; color: #334155; }
+
+    .banner-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+    }
+
+    .banner-wave svg { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: none; }
     }
 
-    /* ── CONTACT SECTION ── */
+    /* ══ CONTACT SECTION ══ */
     .contact-section {
       padding: 5rem 5%;
       max-width: 1200px;
@@ -362,7 +560,6 @@
       align-items: start;
     }
 
-    /* LEFT — Info */
     .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
 
     .section-tag {
@@ -393,7 +590,6 @@
       text-align: justify;
     }
 
-    /* Office cards */
     .office-card {
       background: #fff;
       border-radius: var(--radius);
@@ -445,7 +641,6 @@
       line-height: 1.7;
     }
 
-    /* Contact details card */
     .contact-details-card {
       background: var(--dark);
       border-radius: var(--radius);
@@ -490,7 +685,6 @@
 
     .cd-item .cd-value a:hover { color: var(--accent); }
 
-    /* Social card */
     .social-card {
       background: #fff;
       border-radius: var(--radius);
@@ -550,7 +744,7 @@
     .social-link-item .sl-arrow { color: #94a3b8; font-size: 12px; transition: color 0.2s; }
     .social-link-item:hover .sl-arrow { color: var(--accent); }
 
-    /* ── CONTACT FORM ── */
+    /* ══ CONTACT FORM ══ */
     .contact-form-wrap {
       background: #fff;
       border-radius: 20px;
@@ -619,6 +813,23 @@
       background: #fff;
     }
 
+    /* Validation error state */
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+    }
+
+    .form-group .field-error {
+      font-size: 11px;
+      color: #ef4444;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-group .field-error.show { display: block; }
+
     .form-group textarea { resize: vertical; min-height: 120px; }
     .form-group select { cursor: pointer; }
 
@@ -641,13 +852,17 @@
       letter-spacing: 0.3px;
     }
 
-    .form-submit:hover {
+    .form-submit:hover:not(:disabled) {
       background: var(--accent-dark);
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(14,165,233,0.3);
     }
 
-    .form-submit.sending { opacity: 0.75; pointer-events: none; }
+    .form-submit:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .form-note {
       text-align: center;
@@ -678,12 +893,16 @@
       transform: translateY(80px);
       opacity: 0;
       transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+      max-width: 340px;
     }
 
     .toast.show { transform: none; opacity: 1; }
-    .toast i { color: #22c55e; font-size: 18px; }
+    .toast.toast-error { border-left-color: #ef4444; }
+    .toast .toast-icon { font-size: 18px; }
+    .toast.show .toast-icon { color: #22c55e; }
+    .toast.toast-error .toast-icon { color: #ef4444; }
 
-    /* ── MAP ── */
+    /* ══ MAP ══ */
     .map-section {
       width: 100%;
       height: 340px;
@@ -698,7 +917,7 @@
       display: block;
     }
 
-    /* ── FOOTER ── */
+    /* ══ FOOTER ══ */
     .footer { background: #0a1120; color: #94a3b8; font-size: 0.9rem; }
 
     .footer-top {
@@ -709,7 +928,13 @@
       border-bottom: 1px solid #1e293b;
     }
 
-    .footer-logo { font-size: 26px; font-weight: 800; color: #0ea5e9; letter-spacing: -0.5px; margin-bottom: 1rem; }
+    .footer-logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0ea5e9;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
 
     .footer-brand p { line-height: 1.8; color: #64748b; margin-bottom: 1.4rem; font-size: 0.88rem; }
 
@@ -774,7 +999,7 @@
 
     .footer-bottom strong { color: #0ea5e9; }
 
-    /* ── RESPONSIVE ── */
+    /* ══ RESPONSIVE ══ */
     @media (max-width: 960px) {
       .contact-grid { grid-template-columns: 1fr; }
       .contact-form-wrap { position: static; }
@@ -785,6 +1010,68 @@
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
+      .topbar { display: none; }
+      .navbar { justify-content: space-between; }
+      .nav-logo { display: flex; }
+      .nav-logo img{
+        height: 38px;
+        width: auto;
+    }
+
+      /* ── Mobile menu: dropdown under the navbar, no dark backdrop ── */
+      .overlay { display: none; }
+
+      .drawer {
+        position: fixed;
+        top: 64px;                         /* height of the mobile navbar */
+        left: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        box-shadow: 0 16px 32px rgba(15,23,42,0.15);
+        transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+      }
+
+      .drawer.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: all;
+      }
+
+      .drawer-header,
+      .drawer-contact,
+      .drawer-socials { display: none; }   /* logo + close already live in the navbar */
+
+      .drawer-links { padding: 0.4rem 0; }
+
+      .drawer-links li a {
+        border-left: none;
+        padding: 0.85rem 1.25rem;
+      }
+
+      .drawer-links li a .nav-icon {
+        width: auto;
+        height: auto;
+        background: none;
+        font-size: 15px;
+        color: #64748b;
+      }
+
+      .drawer-links li a .link-arrow { display: none; }
+
+      .drawer-links li a:hover,
+      .drawer-links li a.active { border-left-color: transparent; }
+
+      .drawer-links li a.active .nav-icon {
+        background: none;
+        color: var(--accent);
+      }
     }
 
     @media (max-width: 600px) {
@@ -793,9 +1080,12 @@
       .footer-top { grid-template-columns: 1fr; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .contact-form-wrap { padding: 1.6rem; }
-      .toast { bottom: 1rem; right: 1rem; left: 1rem; }
+      .toast { bottom: 1rem; right: 1rem; left: 1rem; max-width: none; }
     }
   </style>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -804,26 +1094,83 @@
 
   <!-- MOBILE DRAWER -->
   <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <span class="drawer-brand">vaarg</span>
+      <button class="drawer-close" onclick="closeMenu()" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
     <ul class="drawer-links">
-      <li><a href="index.html"><i class="fa-solid fa-angle-right arrow-icon" style="float:right;margin-left:auto;"></i>Home</a></li>
-      <li><a href="about.html"><i class="fa-solid fa-angle-right arrow-icon" style="float:right;margin-left:auto;"></i>About</a></li>
-      <li><a href="service.html"><i class="fa-solid fa-angle-right arrow-icon" style="float:right;margin-left:auto;"></i>Services</a></li>
-      <li><a href="training.html"><i class="fa-solid fa-angle-right arrow-icon" style="float:right;margin-left:auto;"></i>Training</a></li>
-      <li><a href="careers.html"><i class="fa-solid fa-angle-right arrow-icon" style="float:right;margin-left:auto;"></i>Careers</a></li>
-      <li><a href="contact.html" class="active"><i class="fa-solid fa-angle-right arrow-icon" style="float:right;margin-left:auto;"></i>Contact</a></li>
+      <li>
+        <a href="index.html">
+          <div class="nav-icon"><i class="fa-solid fa-house"></i></div>
+          Home
+          <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+      </li>
+      <li>
+        <a href="about.html">
+          <div class="nav-icon"><i class="fa-solid fa-circle-info"></i></div>
+          About
+          <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+      </li>
+      <li>
+        <a href="service.html">
+          <div class="nav-icon"><i class="fa-solid fa-gear"></i></div>
+          Services
+          <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+      </li>
+      <li>
+        <a href="training.html">
+          <div class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          Training
+          <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+      </li>
+      <li>
+        <a href="careers.html">
+          <div class="nav-icon"><i class="fa-solid fa-briefcase"></i></div>
+          Careers
+          <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html" class="active">
+          <div class="nav-icon"><i class="fa-solid fa-envelope"></i></div>
+          Contact
+          <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+      </li>
     </ul>
+
+    <div class="drawer-contact">
+      <div class="drawer-contact-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1-650-600-1922</span>
+      </div>
+      <div class="drawer-contact-item">
+        <i class="fa-solid fa-envelope"></i>
+        <span>hr@vaarg.com</span>
+      </div>
+    </div>
+
     <div class="drawer-socials">
-       <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     </div>
   </div>
 
   <!-- TOPBAR -->
   <div class="topbar">
-     <div class="logo">
-    <img src="src/img/logo.png" alt="Vaarg Logo">
-  </div>
+    <div class="logo">
+      <img src="src/img/logo.png" alt="Vaarg Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="logo-text" style="display:none;">vaarg</span>
+    </div>
     <div class="top-info">
       <div>
         <i class="fa-solid fa-location-dot"></i>
@@ -831,7 +1178,7 @@
       </div>
       <div>
         <i class="fa-solid fa-envelope"></i>
-        <span>info@vaarg.com</span>
+        <span>hr@vaarg.com</span>
       </div>
       <div>
         <i class="fa-solid fa-phone"></i>
@@ -847,31 +1194,53 @@
 
   <!-- NAVBAR -->
   <nav class="navbar">
-    <a href="index.html" class="nav-logo"></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="service.html">Services</a></li>
-      <li><a href="training.html">Training</a></li>
-      <li><a href="careers.html">Careers</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+        <a href="index.html" class="nav-logo">
+      <img src="src/img/logo.png" alt="Vaarg Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+      <span style="display:none;">vaarg</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- PAGE BANNER -->
   <div class="page-banner">
+    <div class="banner-bg"></div>
+    <div class="banner-overlay"></div>
+    <div class="banner-grid"></div>
+    <div class="banner-glow"></div>
+
     <div class="banner-inner">
+      <div class="banner-eyebrow">
+        <i class="fa-solid fa-circle"></i>
+        Reach Out To Us
+      </div>
       <h1>Contact <span>Us</span></h1>
+      <p class="banner-desc">We're here to help. Reach out and our team will respond within 24 hours.</p>
       <div class="breadcrumb">
         <a href="index.html">Home</a>
         <i class="fa-solid fa-angle-right"></i>
         <span>Contact</span>
       </div>
+    </div>
+
+    <div class="banner-wave">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 54" preserveAspectRatio="none" width="100%" height="54">
+        <path d="M0,32 C360,56 1080,8 1440,32 L1440,54 L0,54 Z" fill="#f8fafc"/>
+      </svg>
     </div>
   </div>
 
@@ -887,7 +1256,6 @@
           <p>Whether you have a question about our services, want to start a project, or just want to say hello — our team is ready to answer all your questions.</p>
         </div>
 
-        <!-- California Office -->
         <div class="office-card">
           <div class="office-header">
             <div class="office-icon"><i class="fa-solid fa-building"></i></div>
@@ -899,7 +1267,6 @@
           <address>41829 Albrae Street, Suite 102<br>Fremont, CA 94538</address>
         </div>
 
-        <!-- North Carolina Office -->
         <div class="office-card">
           <div class="office-header">
             <div class="office-icon"><i class="fa-solid fa-building"></i></div>
@@ -911,7 +1278,6 @@
           <address>5736 North Tryon Street, Suite #221A<br>Charlotte, NC 28213</address>
         </div>
 
-        <!-- Phone / Fax / Email -->
         <div class="contact-details-card">
           <div class="cd-item">
             <div class="cd-icon"><i class="fa-solid fa-phone"></i></div>
@@ -931,12 +1297,11 @@
             <div class="cd-icon"><i class="fa-solid fa-envelope"></i></div>
             <div>
               <div class="cd-label">Email</div>
-              <div class="cd-value"><a href="mailto:info@vaarg.com">info@vaarg.com</a></div>
+              <div class="cd-value"><a href="mailto:hr@vaarg.com">hr@vaarg.com</a></div>
             </div>
           </div>
         </div>
 
-        <!-- Social Connect -->
         <div class="social-card">
           <h3><i class="fa-solid fa-share-nodes"></i> Connect With Us</h3>
           <div class="social-links">
@@ -965,35 +1330,43 @@
         <h3>Send Us a Message</h3>
         <p class="form-sub">Fill out the form below and we'll get back to you within 24 hours.</p>
 
+        <!-- All IDs are consistent and match the JS below -->
         <div class="form-row">
           <div class="form-group">
-            <label>First Name</label>
-            <input type="text" id="firstName" placeholder="John" />
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" placeholder="John" autocomplete="given-name" />
+            <span class="field-error" id="err-firstName">First name is required.</span>
           </div>
           <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" id="lastName" placeholder="Doe" />
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Doe" autocomplete="family-name" />
           </div>
         </div>
 
         <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="email" placeholder="john@example.com" />
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+1 (000) 000-0000" autocomplete="tel" />
         </div>
 
         <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" id="phone" placeholder="+1 (000) 000-0000" />
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="john@example.com" autocomplete="email" />
+          <span class="field-error" id="err-email">A valid email address is required.</span>
         </div>
 
         <div class="form-group">
-          <label>Service Interested In</label>
+          <label for="company">Company Name</label>
+          <input type="text" id="company" placeholder="Your Company Ltd." autocomplete="organization" />
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
           <select id="service">
             <option value="" disabled selected>Select a service…</option>
             <option>IT Consulting</option>
-            <option>Cloud & DevOps</option>
+            <option>Cloud &amp; DevOps</option>
             <option>Custom Software Development</option>
-            <option>Cybersecurity & Compliance</option>
+            <option>Cybersecurity &amp; Compliance</option>
             <option>Managed Support</option>
             <option>Corporate Training</option>
             <option>Other</option>
@@ -1001,8 +1374,9 @@
         </div>
 
         <div class="form-group">
-          <label>Message</label>
+          <label for="message">Message *</label>
           <textarea id="message" placeholder="Tell us about your project or inquiry…"></textarea>
+          <span class="field-error" id="err-message">Please write a message.</span>
         </div>
 
         <button class="form-submit" id="submitBtn" onclick="handleSubmit()">
@@ -1030,12 +1404,17 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-col footer-brand">
-        <div class="footer-logo">vaarg</div>
+        <div class="footer-logo">
+          <a href="index.html">
+            <img src="src/img/logo.png" alt="Vaarg Logo" style="height:80px; width:auto;"
+              onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+          </a>
+        </div>
         <p>Empowering companies with world-class IT solutions, expert consulting, and future-ready training — built for modern businesses that scale.</p>
         <div class="footer-socials">
-           <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
 
@@ -1055,7 +1434,7 @@
         <h4>Our Services</h4>
         <ul>
           <li><a href="#"><i class="fa-solid fa-angle-right"></i> IT Consulting</a></li>
-          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Cloud & DevOps</a></li>
+          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Cloud &amp; DevOps</a></li>
           <li><a href="#"><i class="fa-solid fa-angle-right"></i> Custom Development</a></li>
           <li><a href="#"><i class="fa-solid fa-angle-right"></i> Cybersecurity</a></li>
           <li><a href="#"><i class="fa-solid fa-angle-right"></i> Managed Support</a></li>
@@ -1072,20 +1451,14 @@
           </div>
           <div class="fc-item">
             <i class="fa-solid fa-envelope"></i>
-            <span>info@vaarg.com</span>
+            <span>hr@vaarg.com</span>
           </div>
           <div class="fc-item">
             <i class="fa-solid fa-phone"></i>
             <span>1-650-600-1922</span>
           </div>
         </div>
-        <div class="footer-newsletter">
-          <p>Subscribe to our newsletter</p>
-          <div class="nl-form">
-            <input type="email" placeholder="Your email address" />
-            <button><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
+        
       </div>
     </div>
 
@@ -1095,18 +1468,24 @@
     </div>
   </footer>
 
-  <!-- SUCCESS TOAST -->
+  <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast">
-    <i class="fa-solid fa-circle-check"></i>
-    Message sent! We'll get back to you soon.
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span id="toastMsg">Message sent! We'll get back to you soon.</span>
   </div>
 
   <script>
+    /* ─────────────────────────────────────────
+       EmailJS — initialise once the page loads
+       Replace the public key below with yours
+    ───────────────────────────────────────── */
+    emailjs.init("vrcJAoVZ6G8SYOlkl"); // ← Your EmailJS Public Key
+
     /* ── Hamburger / Drawer ── */
     function toggleMenu() {
-      const drawer = document.getElementById('drawer');
+      const drawer    = document.getElementById('drawer');
       const hamburger = document.getElementById('hamburger');
-      const overlay = document.getElementById('overlay');
+      const overlay   = document.getElementById('overlay');
       drawer.classList.toggle('open');
       hamburger.classList.toggle('open');
       overlay.classList.toggle('show');
@@ -1116,36 +1495,165 @@
     function closeMenu() {
       document.getElementById('drawer').classList.remove('open');
       document.getElementById('hamburger').classList.remove('open');
-      document.getElementById('overlay').classList.remove('show');
+      document.getElementById('overlay').classList.remove('show'); 
       document.body.style.overflow = '';
     }
 
-    /* Close drawer on ESC */
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-    /* ── Form Submit ── */
-    function handleSubmit() {
-      const btn = document.getElementById('submitBtn');
-      btn.classList.add('sending');
-      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending…';
-
-      setTimeout(() => {
-        btn.classList.remove('sending');
-        btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
-        showToast();
-        /* Clear form */
-        ['firstName','lastName','email','phone','message'].forEach(id => {
-          document.getElementById(id).value = '';
-        });
-        document.getElementById('service').selectedIndex = 0;
-      }, 1800);
+    /* ── Validation helpers ── */
+    function clearErrors() {
+      document.querySelectorAll('.field-error').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.form-group input, .form-group select, .form-group textarea')
+        .forEach(el => el.classList.remove('error'));
     }
 
-    function showToast() {
-      const toast = document.getElementById('toast');
+    function showFieldError(fieldId, errorId) {
+      const field = document.getElementById(fieldId);
+      const err   = document.getElementById(errorId);
+      if (field) field.classList.add('error');
+      if (err)   err.classList.add('show');
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    /* ── Toast ── */
+    function showToast(message, isError) {
+      const toast   = document.getElementById('toast');
+      const icon    = toast.querySelector('.toast-icon');
+      const msgSpan = document.getElementById('toastMsg');
+
+      msgSpan.textContent = message;
+
+      if (isError) {
+        toast.classList.add('toast-error');
+        icon.className = 'fa-solid fa-circle-xmark toast-icon';
+      } else {
+        toast.classList.remove('toast-error');
+        icon.className = 'fa-solid fa-circle-check toast-icon';
+      }
+
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 4000);
+      setTimeout(() => toast.classList.remove('show'), 5000);
     }
+
+    /* ── Reset form fields ── */
+    function resetForm() {
+      ['firstName','lastName','phone','email','company','message'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const svc = document.getElementById('service');
+      if (svc) svc.selectedIndex = 0;
+    }
+
+    /* ── Main submit handler ── */
+    function handleSubmit() {
+      clearErrors();
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const phone     = document.getElementById('phone').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const company   = document.getElementById('company').value.trim();
+      const service   = document.getElementById('service').value;
+      const message   = document.getElementById('message').value.trim();
+
+      /* ── Validate required fields ── */
+      let hasError = false;
+
+      if (!firstName) {
+        showFieldError('firstName', 'err-firstName');
+        hasError = true;
+      }
+
+      if (!email || !isValidEmail(email)) {
+        showFieldError('email', 'err-email');
+        hasError = true;
+      }
+
+      if (!message) {
+        showFieldError('message', 'err-message');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      /* ── Disable button & show loading state ── */
+      const btn = document.getElementById('submitBtn');
+      btn.disabled   = true;
+      btn.innerHTML  = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending…';
+
+      /* ── EmailJS template parameters ──
+         These keys must match your EmailJS template variables exactly.
+         e.g. in your template use {{from_name}}, {{from_email}}, etc.
+      ── */
+      const templateParams = {
+        from_name  : firstName + (lastName ? ' ' + lastName : ''),
+        first_name : firstName,
+        last_name  : lastName,
+        from_email : email,
+        phone      : phone || 'Not provided',
+        company    : company || 'Not provided',
+        service    : service || 'Not specified',
+        message    : message,
+        to_name    : 'Vaarg Team'
+      };
+
+      /* ── Send via EmailJS ──
+         Replace 'service_f95vjsu' with your Service ID
+         Replace 'template_bn269e3' with your Template ID
+      ── */
+      emailjs.send('service_f95vjsu', 'template_bn269e3', templateParams)
+        .then(function(response) {
+          console.log('EmailJS success:', response.status, response.text);
+
+          /* Success state */
+          btn.innerHTML           = '<i class="fa-solid fa-check"></i> Message Sent!';
+          btn.style.background    = '#16a34a';
+
+          showToast("Message sent! We'll get back to you within 24 hours.", false);
+          resetForm();
+          clearErrors();
+
+          /* Reset button after 4 seconds */
+          setTimeout(function() {
+            btn.innerHTML        = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+            btn.style.background = '';
+            btn.disabled         = false;
+          }, 4000);
+        })
+        .catch(function(error) {
+          console.error('EmailJS error:', error);
+
+          /* Error state */
+          btn.innerHTML        = '<i class="fa-solid fa-triangle-exclamation"></i> Failed — Try Again';
+          btn.style.background = '#ef4444';
+          btn.disabled         = false;
+
+          showToast('Something went wrong. Please try again or email us directly at info@vaarg.com', true);
+
+          /* Reset button after 4 seconds */
+          setTimeout(function() {
+            btn.innerHTML        = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+            btn.style.background = '';
+          }, 4000);
+        });
+    }
+
+    /* ── Clear field error on input ── */
+    ['firstName','lastName','email','phone','company','message'].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', function() {
+          this.classList.remove('error');
+          const errEl = document.getElementById('err-' + id);
+          if (errEl) errEl.classList.remove('show');
+        });
+      }
+    });
   </script>
 </body>
 </html>

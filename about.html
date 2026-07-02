@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>About Us — Vaarg</title>
+    <link rel="stylesheet" href="style.css">
+
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
   <style>
+    
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -23,149 +26,14 @@
 
     html { scroll-behavior: smooth; }
     body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
- /* ══ TOPBAR ══ */
-    .topbar {
-      background: var(--dark);
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 5%;
-      height: 80px;           /* ✅ reduced height */
-      font-size: 12px;
-      gap: 1rem;
-    }
 
-    /* ── Logo inside topbar ── */
-    .topbar .logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .topbar .logo img {
-      height: 60px;           /* ✅ reduced logo height */
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-
-    .top-info {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-    }
-    .top-info > div {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .top-info i {
-      color: var(--accent);
-      font-size: 11px;
-    }
-    .social-icons {
-      display: flex;
-      gap: 7px;
-    }
-    .social-icons a {
-      color: #94a3b8;
-      font-size: 11px;
-      width: 25px;
-      height: 25px;
-      border: 1px solid #334155;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: all 0.25s;
-    }
-    .social-icons a:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* ══════════════════════════════════════
-       NAVBAR
-    ══════════════════════════════════════ */
-    .navbar {
-      background: #fff;
-      box-shadow: 0 1px 0 #e2e8f0;
-      position: sticky; top: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5%; height: 60px;
-    }
-    .nav-logo {
-      font-size: 21px; font-weight: 800; color: var(--accent);
-      text-decoration: none; letter-spacing: -0.5px;
-      text-transform: lowercase; display: none;
-    }
-    .nav-links { list-style: none; display: flex; align-items: center; }
-    .nav-links li a {
-      display: flex; align-items: center;
-      padding: 1.1rem 1.15rem;
-      text-decoration: none; color: #475569;
-      font-size: 13.5px; font-weight: 500;
-      white-space: nowrap; transition: color 0.2s; position: relative;
-    }
-    .nav-links li a::after {
-      content: ''; position: absolute; bottom: 0;
-      left: 1.15rem; right: 1.15rem; height: 2px;
-      background: var(--accent); transform: scaleX(0); transition: transform 0.25s;
-    }
-    .nav-links li a:hover::after, .nav-links li a.active::after { transform: scaleX(1); }
-    .nav-links li a.active, .nav-links li a:hover { color: var(--accent); }
-
-    /* Hamburger */
-    .hamburger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; padding: 8px; border: none; background: none;
-      border-radius: 8px; transition: background 0.2s;
-    }
-    .hamburger:hover { background: var(--accent-light); }
-    .hamburger span {
-      display: block; width: 22px; height: 2px;
-      background: var(--dark-2); border-radius: 2px; transition: all 0.3s;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile drawer */
-    .mobile-menu {
-      display: none;
-      position: fixed; top: 60px; left: 0; right: 0;
-      background: #fff;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      z-index: 199; border-top: 1px solid #e2e8f0;
-      padding: 0.5rem 0 1rem;
-      opacity: 0; transform: translateY(-8px);
-      transition: opacity 0.25s, transform 0.25s;
-      pointer-events: none;
-    }
-    .mobile-menu.open {
-      display: block; opacity: 1; transform: translateY(0); pointer-events: auto;
-    }
-    .mobile-menu ul { list-style: none; }
-    .mobile-menu ul li a {
-      display: flex; align-items: center; gap: 10px;
-      padding: 0.75rem 5%; font-size: 14px; font-weight: 500;
-      color: #475569; text-decoration: none; transition: all 0.2s;
-      border-left: 3px solid transparent;
-    }
-    .mobile-menu ul li a:hover, .mobile-menu ul li a.active {
-      color: var(--accent); background: var(--accent-light); border-left-color: var(--accent);
-    }
-    .mobile-menu ul li a i { font-size: 13px; width: 18px; text-align: center; }
 
     /* ══════════════════════════════════════
        PAGE HERO
     ══════════════════════════════════════ */
     .page-hero {
       position: relative;
-      min-height: 88vh;
+      min-height: 100vh;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       text-align: center;
@@ -173,12 +41,10 @@
       overflow: hidden;
       isolation: isolate;
     }
-
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
       background: url('src/img/productive img.jpg') center / cover no-repeat;
     }
-
     .hero-overlay {
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(
@@ -188,7 +54,6 @@
         rgba(11,17,32,0.82) 100%
       );
     }
-
     .page-hero-content {
       position: relative; z-index: 3;
       display: flex; flex-direction: column;
@@ -196,7 +61,6 @@
       padding-top: 2rem;
       padding-bottom: 8rem;
     }
-
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(14,165,233,0.18);
@@ -209,28 +73,20 @@
     }
     .hero-badge i { color: var(--accent); font-size: 11px; }
     .hero-badge strong { color: #fff; }
-
     .page-hero h1 {
       font-size: clamp(2.4rem, 5.5vw, 4rem);
-      font-weight: 800;
-      color: #f1f5f9;
-      letter-spacing: -1.5px;
-      line-height: 1.12;
-      margin-bottom: 1.2rem;
-      max-width: 800px;
+      font-weight: 800; color: #f1f5f9;
+      letter-spacing: -1.5px; line-height: 1.12;
+      margin-bottom: 1.2rem; max-width: 800px;
       animation: fadeUp 0.7s 0.15s ease both;
     }
     .page-hero h1 span { color: var(--accent); }
-
     .hero-sub {
       font-size: clamp(0.9rem, 1.7vw, 1.05rem);
-      color: #cbd5e1;
-      line-height: 1.8;
-      max-width: 600px;
-      margin: 0 auto 2.4rem;
+      color: #cbd5e1; line-height: 1.8;
+      max-width: 600px; margin: 0 auto 2.4rem;
       animation: fadeUp 0.7s 0.28s ease both;
     }
-
     .hero-cta-btns {
       display: flex; gap: 14px; flex-wrap: wrap;
       justify-content: center;
@@ -248,82 +104,41 @@
       background: var(--accent); color: #fff;
       box-shadow: 0 8px 28px rgba(14,165,233,0.4);
     }
-    .hcta-btn.primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(14,165,233,0.5);
-    }
+    .hcta-btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(14,165,233,0.5); }
     .hcta-btn.ghost {
       background: rgba(255,255,255,0.1);
       border: 1.5px solid rgba(255,255,255,0.35);
-      color: #fff;
-      backdrop-filter: blur(6px);
+      color: #fff; backdrop-filter: blur(6px);
     }
-    .hcta-btn.ghost:hover {
-      background: rgba(255,255,255,0.2);
-      border-color: rgba(255,255,255,0.6);
-      transform: translateY(-2px);
-    }
-
-    /* Breadcrumb */
+    .hcta-btn.ghost:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
     .breadcrumb {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 13px; color: #94a3b8;
-      margin-bottom: 0;
       animation: fadeUp 0.7s 0.48s ease both;
     }
     .breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 500; }
     .breadcrumb i { font-size: 10px; color: #64748b; }
 
-    /* ══════════════════════════════════════
-       HERO STATS STRIP — training page style
-    ══════════════════════════════════════ */
+    /* hero stats */
     .hero-stats {
-      position: absolute; bottom: 0; left: 0; right: 0;
+      position: absolute;
+      bottom: 2.5rem;
+      left: 0;
+      right: 0;
       z-index: 3;
-      background: rgba(11,17,32,0.95);
-      border-top: 1px solid rgba(14,165,233,0.2);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      animation: fadeUp 0.7s 0.55s ease both;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
     }
-    .hs-item {
-      text-align: center;
-      padding: 1.6rem 1rem;
-      border-right: 1px solid rgba(255,255,255,0.06);
-    }
-    .hs-item:last-child { border-right: none; }
-    .hs-num {
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: #0ea5e9;
-      line-height: 1;
-      letter-spacing: -1px;
-    }
-    .hs-num sup {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #f59e0b;
-      vertical-align: super;
-      letter-spacing: 0;
-    }
-    .hs-lbl {
-      font-size: 10px;
-      font-weight: 600;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-top: 7px;
-    }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 1.75rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-item .num span { color: var(--accent); }
+    .stat-item .lbl { font-size: 12px; color: #eff2f5; margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); align-self: center; }
 
-    /* Keyframes */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
     /* ══════════════════════════════════════
        SHARED
@@ -373,7 +188,6 @@
     }
     .intro-image .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
     .intro-image .stat-card .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
-
     .intro-content h2 {
       font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 800;
       color: var(--dark); line-height: 1.22; margin-bottom: 1.1rem; letter-spacing: -0.5px;
@@ -411,7 +225,6 @@
       color: var(--dark); letter-spacing: -0.5px; margin-bottom: 0.75rem;
     }
     .pillars-header p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.75; }
-
     .pillar-block {
       max-width: 1200px; margin: 0 auto 5rem;
       display: grid; grid-template-columns: 1fr 1fr;
@@ -420,7 +233,6 @@
     .pillar-block:last-child { margin-bottom: 0; }
     .pillar-block.reverse { direction: rtl; }
     .pillar-block.reverse > * { direction: ltr; }
-
     .pb-image { position: relative; border-radius: 16px; overflow: hidden; }
     .pb-image img {
       width: 100%; height: 360px; object-fit: cover;
@@ -490,6 +302,7 @@
       max-width: 1300px; margin: 0 auto;
     }
     .footer-logo { font-size: 26px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; margin-bottom: 1rem; text-transform: lowercase; display: block; }
+    .footer-logo-img { height: 80px; width: auto; object-fit: contain; display: block; margin-bottom: 1rem; }
     .footer-brand p { line-height: 1.8; color: #64748b; margin-bottom: 1.4rem; font-size: 0.87rem; }
     .footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
     .footer-socials a {
@@ -499,7 +312,6 @@
       color: #64748b; font-size: 13px; text-decoration: none; transition: all 0.25s;
     }
     .footer-socials a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
-
     .footer-col h4 {
       color: #f1f5f9; font-size: 0.95rem; font-weight: 700;
       margin-bottom: 1.4rem; position: relative; padding-bottom: 0.7rem;
@@ -516,11 +328,9 @@
     }
     .footer-col ul li a i { font-size: 10px; color: var(--accent); }
     .footer-col ul li a:hover { color: var(--accent); gap: 12px; }
-
     .footer-contact-list { display: flex; flex-direction: column; gap: 13px; margin-bottom: 1.6rem; }
     .fc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; color: #64748b; }
     .fc-item i { color: var(--accent); margin-top: 3px; font-size: 12px; flex-shrink: 0; }
-
     .footer-newsletter p { font-size: 0.82rem; color: #64748b; margin-bottom: 0.6rem; }
     .nl-form { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid #1e293b; }
     .nl-form input {
@@ -535,7 +345,6 @@
       flex-shrink: 0; transition: background 0.2s;
     }
     .nl-form button:hover { background: var(--accent-dark); }
-
     .footer-bottom {
       max-width: 1300px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center;
@@ -570,10 +379,19 @@
     }
 
     @media (max-width: 900px) {
+      /* Hide topbar info items, keep social */
       .top-info .ti:not(.ti-social) { display: none; }
+
+      /* Show hamburger, hide desktop nav links */
       .hamburger { display: flex; }
-      .nav-logo { display: block; }
       .nav-links { display: none; }
+
+      /* Show logo image in navbar on mobile */
+      .nav-logo-img { display: block; }
+      .nav-logo { display: none; }
+
+      /* Hide topbar entirely on mobile — logo is in navbar */
+      .topbar { display: none; }
 
       .page-hero { min-height: 92vh; }
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
@@ -606,11 +424,9 @@
     }
 
     @media (max-width: 600px) {
-      .topbar { padding: 0.45rem 4%; }
-      .topbar .logo { font-size: 19px; }
-      .social-icons a { width: 25px; height: 25px; font-size: 11px; }
-      .navbar { height: 54px; padding: 0 4%; }
-      .nav-logo { font-size: 19px; }
+      /* Navbar height on mobile */
+      .navbar { height: 56px; padding: 0 16px; }
+      .nav-logo-img { height: 34px; }
 
       .page-hero { min-height: 100vh; }
       .page-hero-content { padding-bottom: 10rem; }
@@ -653,7 +469,6 @@
     }
 
     @media (max-width: 400px) {
-      .topbar .logo { font-size: 17px; }
       .page-hero h1 { font-size: 1.5rem; }
       .hero-sub { font-size: 0.84rem; }
       .intro-content h2 { font-size: 1.3rem; }
@@ -665,26 +480,30 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
+  <!-- ══ TOPBAR (desktop only) ══ -->
   <div class="topbar">
-    <div class="logo">
-    <img src="src/img/logo.png" alt="Vaarg Logo">
-  </div>
+    <a class="logo" href="index.html">
+      <img src="src/img/logo.png" alt="Vaarg Logo" />
+    </a>
     <div class="top-info">
-      <div class="ti ti-addr"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
-      <div class="ti ti-email"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
-      <div class="ti ti-phone"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
-      <div class="ti ti-social social-icons">
-         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <div><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
+      <div><i class="fa-solid fa-envelope"></i><span>hr@vaarg.com</span></div>
+      <div><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
   </div>
 
-  <!-- NAVBAR -->
+  <!-- ══ NAVBAR ══ -->
   <nav class="navbar">
-    <a href="index.html" class="nav-logo">vaarg</a>
+    <!-- Logo shown in navbar on mobile only -->
+    <a class="navbar-logo" href="index.html">
+      <img src="src/img/logo.png" alt="Vaarg Logo" />
+    </a>
+
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="active">About</a></li>
@@ -693,22 +512,10 @@
       <li><a href="careers.html">Careers</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
-
-  <!-- MOBILE DRAWER -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html"><i class="fa-solid fa-house"></i>Home</a></li>
-      <li><a href="about.html" class="active"><i class="fa-solid fa-circle-info"></i>About</a></li>
-      <li><a href="service.html"><i class="fa-solid fa-briefcase"></i>Services</a></li>
-      <li><a href="training.html"><i class="fa-solid fa-graduation-cap"></i>Training</a></li>
-      <li><a href="careers.html"><i class="fa-solid fa-users"></i>Careers</a></li>
-      <li><a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a></li>
-    </ul>
-  </div>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
@@ -735,23 +542,25 @@
       </div>
     </div>
 
-    <!-- Stats strip at bottom of hero — training page style -->
     <div class="hero-stats">
-      <div class="hs-item">
-        <div class="hs-num">15<sup>+</sup></div>
-        <div class="hs-lbl">Years Experience</div>
+      <div class="stat-item">
+        <div class="num">15<span>+</span></div>
+        <div class="lbl">Years Experience</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">500<sup>+</sup></div>
-        <div class="hs-lbl">Projects Delivered</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">500<span>+</span></div>
+        <div class="lbl">Projects Delivered</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">98<sup>%</sup></div>
-        <div class="hs-lbl">Client Satisfaction</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">100<span>%</span></div>
+        <div class="lbl">Client Satisfaction</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">40<sup>+</sup></div>
-        <div class="hs-lbl">Countries Served</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">10<span>+</span></div>
+        <div class="lbl">Countries Served</div>
       </div>
     </div>
   </section>
@@ -879,12 +688,16 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-col footer-brand">
-        <span class="footer-logo">vaarg</span>
+        <a href="index.html">
+          <img src="src/img/logo.png" alt="Vaarg Logo" class="footer-logo-img"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
+          <span class="footer-logo" style="display:none;">vaarg</span>
+        </a>
         <p>Empowering companies with world-class IT solutions, expert consulting, and future-ready training — built for modern businesses that scale.</p>
         <div class="footer-socials">
-           <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
       <div class="footer-col">
@@ -913,16 +726,10 @@
         <h4>Contact Us</h4>
         <div class="footer-contact-list">
           <div class="fc-item"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
-          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>hr@vaarg.com</span></div>
           <div class="fc-item"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
         </div>
-        <div class="footer-newsletter">
-          <p>Subscribe to our newsletter</p>
-          <div class="nl-form">
-            <input type="email" placeholder="Your email address" aria-label="Email"/>
-            <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
+       
       </div>
     </div>
     <div class="footer-bottom">
@@ -937,40 +744,25 @@
   </button>
 
   <script>
-    const hamburger  = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-
+   const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
     hamburger.addEventListener('click', () => {
-      const open = hamburger.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', open);
-      if (open) {
-        mobileMenu.style.display = 'block';
-        requestAnimationFrame(() => mobileMenu.classList.add('open'));
-      } else {
-        mobileMenu.classList.remove('open');
-        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
-      }
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
     });
-
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileMenu.classList.remove('open');
-      setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
-    }));
-
-    document.addEventListener('click', e => {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
         hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.remove('open');
-        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
-      }
+        navLinks.classList.remove('open');
+      });
     });
-
     const backTop = document.getElementById('backTop');
-    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 400));
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    });
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   </script>
 
 </body>

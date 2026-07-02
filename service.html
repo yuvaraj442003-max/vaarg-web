@@ -25,7 +25,7 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
 
-    /* ══ TOPBAR ══ */
+    /* ══ TOPBAR — hidden on mobile ══ */
     .topbar {
       background: var(--dark);
       color: #cbd5e1;
@@ -33,24 +33,21 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 5%;
-      height: 80px;           /* ✅ reduced height */
+      height: 80px;
       font-size: 12px;
       gap: 1rem;
     }
-
-    /* ── Logo inside topbar ── */
     .topbar .logo {
       display: flex;
       align-items: center;
       flex-shrink: 0;
     }
     .topbar .logo img {
-      height: 60px;           /* ✅ reduced logo height */
+      height: 60px;
       width: auto;
       display: block;
       object-fit: contain;
     }
-
     .top-info {
       display: flex;
       align-items: center;
@@ -62,98 +59,139 @@
       align-items: center;
       gap: 6px;
     }
-    .top-info i {
-      color: var(--accent);
-      font-size: 11px;
-    }
-    .social-icons {
-      display: flex;
-      gap: 7px;
-    }
+    .top-info i { color: var(--accent); font-size: 11px; }
+    .social-icons { display: flex; gap: 7px; }
     .social-icons a {
-      color: #94a3b8;
-      font-size: 11px;
-      width: 25px;
-      height: 25px;
-      border: 1px solid #334155;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: all 0.25s;
+      color: #94a3b8; font-size: 11px;
+      width: 25px; height: 25px;
+      border: 1px solid #334155; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all 0.25s;
     }
-    .social-icons a:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .social-icons a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* ══ NAVBAR ══ */
     .navbar {
-      background: #fff; box-shadow: 0 1px 0 #e2e8f0;
+      background: #fff;
+      box-shadow: 0 1px 0 #e2e8f0;
       position: sticky; top: 0; z-index: 200;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5%; height: 60px;
+      padding: 0 5%; height: 64px;
     }
-    .nav-logo { font-size: 21px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: -0.5px; text-transform: lowercase; display: none; }
+
+    /* Logo shown inside navbar (visible on mobile, hidden on desktop) */
+    .nav-brand {
+      display: none;          /* hidden on desktop — topbar shows it */
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+    /* Fallback text if image fails */
+    .nav-brand span {
+      font-size: 21px; font-weight: 800;
+      color: var(--accent); letter-spacing: -0.5px;
+      text-transform: lowercase;
+    }
+
+    /* Desktop nav links */
     .nav-links { list-style: none; display: flex; align-items: center; }
     .nav-links li a {
-      display: flex; align-items: center; padding: 1.1rem 1.15rem;
-      text-decoration: none; color: #475569; font-size: 13.5px; font-weight: 500;
-      white-space: nowrap; transition: color 0.2s; position: relative;
+      display: flex; align-items: center;
+      padding: 1.1rem 1.15rem;
+      text-decoration: none; color: #475569;
+      font-size: 13.5px; font-weight: 500;
+      white-space: nowrap; transition: color 0.2s;
+      position: relative;
     }
     .nav-links li a::after {
-      content: ''; position: absolute; bottom: 0; left: 1.15rem; right: 1.15rem;
-      height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.25s;
+      content: ''; position: absolute; bottom: 0;
+      left: 1.15rem; right: 1.15rem;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transition: transform 0.25s;
     }
-    .nav-links li a:hover::after, .nav-links li a.active::after { transform: scaleX(1); }
-    .nav-links li a.active, .nav-links li a:hover { color: var(--accent); }
+    .nav-links li a:hover::after,
+    .nav-links li a.active::after { transform: scaleX(1); }
+    .nav-links li a.active,
+    .nav-links li a:hover { color: var(--accent); }
 
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border: none; background: none; border-radius: 8px; transition: background 0.2s; }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px;
+      border: none; background: none;
+      border-radius: 8px; transition: background 0.2s;
+    }
     .hamburger:hover { background: var(--accent-light); }
-    .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark-2); border-radius: 2px; transition: all 0.3s; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--dark-2); border-radius: 2px;
+      transition: all 0.3s;
+    }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+    /* ══ MOBILE DRAWER ══ */
     .mobile-menu {
-      display: none; position: fixed; top: 60px; left: 0; right: 0;
-      background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      z-index: 199; border-top: 1px solid #e2e8f0; padding: 0.5rem 0 1rem;
-      opacity: 0; transform: translateY(-8px); transition: opacity 0.25s, transform 0.25s; pointer-events: none;
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+      background: #fff;
+      z-index: 199;
+      border-top: 1px solid #e2e8f0;
+      padding: 0.5rem 0 2rem;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      overflow-y: auto;
     }
-    .mobile-menu.open { display: block; opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-menu.open {
+      display: block; opacity: 1;
+      transform: translateY(0); pointer-events: auto;
+    }
     .mobile-menu ul { list-style: none; }
     .mobile-menu ul li a {
-      display: flex; align-items: center; gap: 10px; padding: 0.75rem 5%;
-      font-size: 14px; font-weight: 500; color: #475569; text-decoration: none;
-      transition: all 0.2s; border-left: 3px solid transparent;
+      display: flex; align-items: center; gap: 12px;
+      padding: 0.9rem 5%;
+      font-size: 15px; font-weight: 500;
+      color: #334155; text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+      border-bottom: 1px solid #f1f5f9;
     }
-    .mobile-menu ul li a:hover, .mobile-menu ul li a.active { color: var(--accent); background: var(--accent-light); border-left-color: var(--accent); }
-    .mobile-menu ul li a i { font-size: 13px; width: 18px; text-align: center; }
+    .mobile-menu ul li:last-child a { border-bottom: none; }
+    .mobile-menu ul li a i {
+      font-size: 14px; width: 20px;
+      text-align: center; color: #94a3b8;
+      transition: color 0.2s;
+    }
+    .mobile-menu ul li a:hover,
+    .mobile-menu ul li a.active {
+      color: var(--accent);
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+    .mobile-menu ul li a:hover i,
+    .mobile-menu ul li a.active i { color: var(--accent); }
 
-    /* ══ PAGE HERO — Training-style full bleed ══ */
+    /* ══ PAGE HERO ══ */
     .page-hero {
       position: relative;
-      min-height: 88vh;
+      min-height: 100vh;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      text-align: center;
-      padding: 0 5%;
-      overflow: hidden;
-      isolation: isolate;
+      text-align: center; padding: 0 5%;
+      overflow: hidden; isolation: isolate;
     }
-
-    /* Layer 1 — tech/office photo */
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
-      background:
-        url('src/img/productive2\ img.jpg')
-        center / cover no-repeat;
+      background: url('src/img/productive2\ img.jpg') center / cover no-repeat;
     }
-
-    /* Layer 2 — deep dark gradient matching training page */
     .hero-overlay {
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(
@@ -163,15 +201,11 @@
         rgba(11,17,32,0.85) 100%
       );
     }
-
     .page-hero-content {
       position: relative; z-index: 3;
       display: flex; flex-direction: column;
-      align-items: center;
-      padding-top: 1rem;
+      align-items: center; padding-top: 1rem;
     }
-
-    /* Badge */
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(14,165,233,0.18);
@@ -184,7 +218,6 @@
     }
     .hero-badge i { color: var(--accent); font-size: 11px; }
     .hero-badge strong { color: #fff; }
-
     .page-hero h1 {
       font-size: clamp(2.4rem, 5.5vw, 4rem);
       font-weight: 800; color: #f1f5f9;
@@ -193,15 +226,12 @@
       animation: fadeUp 0.7s 0.15s ease both;
     }
     .page-hero h1 span { color: var(--accent); }
-
     .hero-sub {
       font-size: clamp(0.9rem, 1.7vw, 1.05rem);
       color: #cbd5e1; line-height: 1.8;
       max-width: 620px; margin: 0 auto 2.4rem;
       animation: fadeUp 0.7s 0.28s ease both;
     }
-
-    /* CTA buttons */
     .hero-cta-btns {
       display: flex; gap: 14px; flex-wrap: wrap;
       justify-content: center;
@@ -212,21 +242,20 @@
       display: inline-flex; align-items: center; gap: 9px;
       padding: 0.9rem 2.2rem; border-radius: 8px;
       font-size: 14.5px; font-weight: 700;
-      text-decoration: none; transition: all 0.25s; cursor: pointer; letter-spacing: 0.2px;
+      text-decoration: none; transition: all 0.25s;
+      cursor: pointer; letter-spacing: 0.2px;
     }
     .hcta-btn.primary {
       background: var(--accent); color: #fff;
       box-shadow: 0 8px 28px rgba(14,165,233,0.4);
     }
-    .hcta-btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(14,165,233,0.5); }
+    .hcta-btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
     .hcta-btn.ghost {
       background: rgba(255,255,255,0.1);
       border: 1.5px solid rgba(255,255,255,0.35);
       color: #fff; backdrop-filter: blur(6px);
     }
-    .hcta-btn.ghost:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
-
-    /* Breadcrumb */
+    .hcta-btn.ghost:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
     .breadcrumb {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 13px; color: #94a3b8;
@@ -234,23 +263,22 @@
     }
     .breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 500; }
     .breadcrumb i { font-size: 10px; color: #64748b; }
-
-    /* Stats strip pinned to bottom of hero */
+     /* hero stats */
     .hero-stats {
-      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
-      background: rgba(11,17,32,0.82);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(14,165,233,0.15);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 1.6rem 5%;
-      animation: fadeUp 0.7s 0.55s ease both;
+      position: absolute;
+      bottom: 2.5rem;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
     }
-    .hs-item { text-align: center; border-right: 1px solid rgba(255,255,255,0.07); padding: 0.3rem 1rem; }
-    .hs-item:last-child { border-right: none; }
-    .hs-num { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
-    .hs-num sup { font-size: 1rem; color: var(--gold); }
-    .hs-lbl { font-size: 10.5px; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 5px; }
-
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 1.75rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-item .num span { color: var(--accent); }
+    .stat-item .lbl { font-size: 12px; color: #ebeff4; margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); align-self: center; }
     @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
     @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
 
@@ -270,7 +298,6 @@
 
     /* ══ SERVICE BLOCKS ══ */
     .services-section { padding: 3rem 5% 6rem; background: var(--bg); }
-
     .svc-block {
       max-width: 1200px; margin: 0 auto 6rem;
       display: grid; grid-template-columns: 1fr 1fr;
@@ -279,7 +306,6 @@
     .svc-block:last-child { margin-bottom: 0; }
     .svc-block.reverse { direction: rtl; }
     .svc-block.reverse > * { direction: ltr; }
-
     .svc-image { position: relative; border-radius: 16px; overflow: hidden; }
     .svc-image img { width: 100%; height: 420px; object-fit: cover; border-radius: 16px; display: block; transition: transform 0.5s ease; }
     .svc-block:hover .svc-image img { transform: scale(1.04); }
@@ -300,26 +326,19 @@
       font-size: 1.1rem; font-weight: 800; border-radius: 10px;
       display: flex; align-items: center; justify-content: center; z-index: 2;
     }
-
     .svc-content h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 800; color: var(--dark); line-height: 1.22; margin-bottom: 1rem; letter-spacing: -0.4px; }
     .svc-content p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 1rem; text-align: justify; }
-
     .industry-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.2rem 0 1.6rem; }
     .tag { background: var(--accent-light); color: var(--accent-dark); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 100px; letter-spacing: 0.3px; }
-
     .svc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.8rem; }
     .svc-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--dark); font-weight: 500; line-height: 1.5; }
     .svc-list li i { width: 20px; height: 20px; flex-shrink: 0; background: var(--accent-light); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; margin-top: 1px; }
-
     .engagement-models { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.2rem 0 1.8rem; }
     .eng-pill { background: var(--dark); color: #94a3b8; font-size: 12px; font-weight: 500; padding: 7px 14px; border-radius: 8px; display: flex; align-items: center; gap: 6px; }
     .eng-pill i { color: var(--accent); font-size: 11px; }
-
     .svc-content h4 { font-size: 0.82rem; font-weight: 700; color: var(--dark); text-transform: uppercase; letter-spacing: 1.5px; margin: 1.4rem 0 0.7rem; padding-bottom: 0.4rem; border-bottom: 1px solid #e2e8f0; }
-
     .sb-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 0.9rem; font-weight: 700; text-decoration: none; letter-spacing: 0.3px; transition: gap 0.2s; }
     .sb-link:hover { gap: 12px; }
-
     .svc-divider { max-width: 1200px; margin: 0 auto 6rem; height: 1px; background: #e2e8f0; }
 
     /* ══ CTA ══ */
@@ -369,32 +388,46 @@
       .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
       .footer-brand { grid-column: 1 / -1; }
     }
+
+    /* ─── Tablet & Mobile breakpoint ─── */
     @media (max-width: 900px) {
-      .top-info .ti:not(.ti-social) { display: none; }
+      /* Hide topbar on small screens */
+      .topbar { display: none; }
+
+      /* Show hamburger & nav brand */
       .hamburger { display: flex; }
-      .nav-logo { display: block; }
-      .nav-links { display: none; }
+      .nav-brand  { display: flex; }
+
+      /* Hide desktop nav links */
+      .nav-links  { display: none; }
+
+      .navbar { height: 64px; }
+
       .page-hero { min-height: 92vh; }
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .svc-block, .svc-block.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2rem; margin-bottom: 4rem; }
+
+      .svc-block,
+      .svc-block.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2rem; margin-bottom: 4rem; }
       .svc-block.reverse > * { direction: ltr; }
       .svc-image img { height: 280px; }
       .svc-image::before { display: none; }
       .svc-divider { margin-bottom: 4rem; }
+
       .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5%; }
       .footer-brand { grid-column: 1 / -1; }
     }
+
     @media (max-width: 768px) {
       .page-hero h1 { font-size: 2rem; }
       .services-intro { padding: 3rem 4%; }
       .services-section { padding: 2rem 4% 4rem; }
       .team-cta { padding: 3.5rem 4%; }
     }
+
     @media (max-width: 600px) {
-      .topbar { padding: 0.45rem 4%; }
-      .topbar .logo { font-size: 19px; }
-      .navbar { height: 54px; padding: 0 4%; }
-      .nav-logo { font-size: 19px; }
+      .navbar { height: 60px; padding: 0 4%; }
+      .nav-brand img { height: 40px; }
+
       .page-hero { min-height: 100vh; }
       .page-hero h1 { font-size: 1.75rem; letter-spacing: -0.5px; }
       .hero-sub { font-size: 0.88rem; }
@@ -404,17 +437,24 @@
       .hero-stats { grid-template-columns: repeat(2,1fr); gap: 0; padding: 1.2rem 4%; }
       .hs-num { font-size: 1.6rem; }
       .hs-lbl { font-size: 9.5px; }
+
       .svc-image img { height: 220px; }
       .svc-image .img-badge { font-size: 11px; padding: 6px 12px; bottom: 14px; left: 14px; }
       .svc-image .svc-num { width: 40px; height: 40px; font-size: 1rem; }
+
       .team-cta { padding: 3rem 4%; }
       .cta-btns { flex-direction: column; align-items: center; }
       .cta-btn { width: 100%; max-width: 300px; justify-content: center; }
+
       .footer-top { grid-template-columns: 1fr; padding: 2.5rem 4%; gap: 2rem; }
       .footer-brand { grid-column: auto; }
       .footer-bottom { flex-direction: column; text-align: center; padding: 1rem 4%; }
       .back-top { bottom: 16px; right: 16px; width: 38px; height: 38px; }
+
+      /* Mobile menu offset matches 60px navbar */
+      .mobile-menu { top: 60px; }
     }
+
     @media (max-width: 400px) {
       .page-hero h1 { font-size: 1.5rem; }
       .hero-sub { font-size: 0.84rem; }
@@ -424,17 +464,17 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
+  <!-- TOPBAR (desktop only — hidden via CSS on mobile) -->
   <div class="topbar">
     <div class="logo">
-    <img src="src/img/logo.png" alt="Vaarg Logo">
-  </div>
+      <img src="src/img/logo.png" alt="Vaarg Logo">
+    </div>
     <div class="top-info">
       <div class="ti ti-addr"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
-      <div class="ti ti-email"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+      <div class="ti ti-email"><i class="fa-solid fa-envelope"></i><span>hr@vaarg.com</span></div>
       <div class="ti ti-phone"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
       <div class="ti ti-social social-icons">
-         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
@@ -443,7 +483,15 @@
 
   <!-- NAVBAR -->
   <nav class="navbar">
-    <a href="index.html" class="nav-logo">vaarg</a>
+    <!-- Logo shown only on mobile (topbar is hidden on mobile) -->
+    <a href="index.html" class="nav-brand">
+      <img src="src/img/logo.png"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"
+           alt="Vaarg Logo"/>
+      <span style="display:none;">vaarg</span>
+    </a>
+
+    <!-- Desktop nav links -->
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -452,6 +500,8 @@
       <li><a href="careers.html">Careers</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
+
+    <!-- Hamburger (mobile only) -->
     <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -469,50 +519,45 @@
     </ul>
   </div>
 
-  <!-- PAGE HERO — Training-style full bleed photo -->
+  <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
-
     <div class="page-hero-content">
       <div class="hero-badge">
         <i class="fa-solid fa-bolt"></i>
         What We Offer &nbsp;—&nbsp; <strong>Vaarg</strong>
       </div>
-
       <h1>End-to-End <span>Technology</span><br>Services for Every Business</h1>
-
       <p class="hero-sub">
         Custom application development, expert technology consulting, and cutting-edge
         mobile solutions — built to scale, built to last, delivered globally.
       </p>
-
-      
-
       <div class="breadcrumb">
         <a href="index.html">Home</a>
         <i class="fa-solid fa-chevron-right"></i>
         <span style="color:#f1f5f9;font-weight:600;">Services</span>
       </div>
     </div>
-
-    <!-- Stats strip -->
-    <div class="hero-stats">
-      <div class="hs-item">
-        <div class="hs-num">15<sup>+</sup></div>
-        <div class="hs-lbl">Years Experience</div>
+   <div class="hero-stats">
+      <div class="stat-item">
+        <div class="num">15<span>+</span></div>
+        <div class="lbl">Years Experience</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">500<sup style="color:var(--gold)">+</sup></div>
-        <div class="hs-lbl">Projects Delivered</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">500<span>+</span></div>
+        <div class="lbl">Projects Delivered</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">10<sup style="color:var(--gold)">+</sup></div>
-        <div class="hs-lbl">Industry Verticals</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">10<span>+</span></div>
+        <div class="lbl">Industry Verticals</div>
       </div>
-      <div class="hs-item">
-        <div class="hs-num">40<sup style="color:var(--gold)">+</sup></div>
-        <div class="hs-lbl">Countries Served</div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="num">10<span>+</span></div>
+        <div class="lbl">Countries Served</div>
       </div>
     </div>
   </section>
@@ -534,7 +579,6 @@
       <div class="svc-image">
         <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Application Services"/>
         <div class="img-badge"><i class="fa-solid fa-code"></i> App Services</div>
-        
       </div>
       <div class="svc-content">
         <span class="section-tag">Application Services</span>
@@ -567,7 +611,6 @@
       <div class="svc-image">
         <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Consulting Services"/>
         <div class="img-badge"><i class="fa-solid fa-lightbulb"></i> Consulting</div>
-       
       </div>
       <div class="svc-content">
         <span class="section-tag">Consulting Services</span>
@@ -600,8 +643,6 @@
     <div class="svc-block">
       <div class="svc-image">
         <img src="src/img/mobile app.png" alt="Mobile Application Services"/>
-       
-        
       </div>
       <div class="svc-content">
         <span class="section-tag">Mobile Application Services</span>
@@ -644,12 +685,17 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-col footer-brand">
-        <span class="footer-logo">vaarg</span>
+        <a href="index.html" class="footer-logo-img">
+          <img src="src/img/logo.png"
+     alt="Vaarg Logo"
+     style="height:80px; width:auto;"
+     onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+        </a>
         <p>Delivering world-class technology services across industries — from custom application development to enterprise consulting and cutting-edge mobile solutions, built to scale and built to last.</p>
         <div class="footer-socials">
-           <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
       <div class="footer-col">
@@ -678,16 +724,10 @@
         <h4>Contact Us</h4>
         <div class="footer-contact-list">
           <div class="fc-item"><i class="fa-solid fa-location-dot"></i><span>Fremont, CA 94538</span></div>
-          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>info@vaarg.com</span></div>
+          <div class="fc-item"><i class="fa-solid fa-envelope"></i><span>hr@vaarg.com</span></div>
           <div class="fc-item"><i class="fa-solid fa-phone"></i><span>1-650-600-1922</span></div>
         </div>
-        <div class="footer-newsletter">
-          <p>Subscribe to our newsletter</p>
-          <div class="nl-form">
-            <input type="email" placeholder="Your email address" aria-label="Email"/>
-            <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
+       
       </div>
     </div>
     <div class="footer-bottom">
@@ -703,22 +743,35 @@
   <script>
     const hamburger  = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
+
     hamburger.addEventListener('click', () => {
       const open = hamburger.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', open);
-      if (open) { mobileMenu.style.display = 'block'; requestAnimationFrame(() => mobileMenu.classList.add('open')); }
-      else { mobileMenu.classList.remove('open'); setTimeout(() => { mobileMenu.style.display = 'none'; }, 260); }
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
-      mobileMenu.classList.remove('open'); setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
-    }));
-    document.addEventListener('click', e => {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-        hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.remove('open'); setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+      if (open) {
+        mobileMenu.style.display = 'block';
+        requestAnimationFrame(() => mobileMenu.classList.add('open'));
+      } else {
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
       }
     });
+
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+    }));
+
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+      }
+    });
+
     const backTop = document.getElementById('backTop');
     window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 400));
     backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
