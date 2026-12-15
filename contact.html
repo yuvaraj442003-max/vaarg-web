@@ -4,10 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https://images.unsplash.com data:; connect-src 'self' https://api.emailjs.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>Contact Us — Vaarg</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     *,
     *::before,
@@ -1410,7 +1414,9 @@
   </style>
 
   <!-- EmailJS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"
+    integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 
 <body>
@@ -1638,32 +1644,36 @@
         <p class="form-sub">Fill out the form below and we'll get back to you within 24 hours.</p>
 
         <!-- All IDs are consistent and match the JS below -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label for="firstName">First Name *</label>
-            <input type="text" id="firstName" placeholder="John" autocomplete="given-name" />
+            <input type="text" id="firstName" placeholder="John" autocomplete="given-name" maxlength="80" />
             <span class="field-error" id="err-firstName">First name is required.</span>
           </div>
           <div class="form-group">
             <label for="lastName">Last Name</label>
-            <input type="text" id="lastName" placeholder="Doe" autocomplete="family-name" />
+            <input type="text" id="lastName" placeholder="Doe" autocomplete="family-name" maxlength="80" />
           </div>
         </div>
 
         <div class="form-group">
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" placeholder="+1 (000) 000-0000" autocomplete="tel" />
+          <input type="tel" id="phone" placeholder="+1 (000) 000-0000" autocomplete="tel" maxlength="30" />
         </div>
 
         <div class="form-group">
           <label for="email">Email Address *</label>
-          <input type="email" id="email" placeholder="john@example.com" autocomplete="email" />
+          <input type="email" id="email" placeholder="john@example.com" autocomplete="email" maxlength="120" />
           <span class="field-error" id="err-email">A valid email address is required.</span>
         </div>
 
         <div class="form-group">
           <label for="company">Company Name</label>
-          <input type="text" id="company" placeholder="Your Company Ltd." autocomplete="organization" />
+          <input type="text" id="company" placeholder="Your Company Ltd." autocomplete="organization" maxlength="120" />
         </div>
 
         <div class="form-group">
@@ -1682,7 +1692,7 @@
 
         <div class="form-group">
           <label for="message">Message *</label>
-          <textarea id="message" placeholder="Tell us about your project or inquiry…"></textarea>
+          <textarea id="message" placeholder="Tell us about your project or inquiry…" maxlength="2000"></textarea>
           <span class="field-error" id="err-message">Please write a message.</span>
         </div>
 
@@ -1783,10 +1793,35 @@
 
   <script>
     /* ─────────────────────────────────────────
-       EmailJS — initialise once the page loads
-       Replace the public key below with yours
+       EmailJS — load config from JSON & initialise
     ───────────────────────────────────────── */
-    emailjs.init("f1kOnbhayIRquBw2Q"); // ← Replace with your EmailJS Public Key (not Private Key)
+    let emailjsConfig = null;
+    let emailjsInitialized = false;
+
+    async function loadEmailjsConfig() {
+      if (emailjsConfig) return emailjsConfig;
+
+      const response = await fetch('emailjs-config.json');
+      if (!response.ok) {
+        throw new Error(`Failed to load emailjs-config.json (${response.status})`);
+      }
+
+      const config = await response.json();
+      if (!config.serviceId || !config.templateId || !config.publicKey) {
+        throw new Error('emailjs-config.json is missing serviceId, templateId, or publicKey');
+      }
+
+      emailjsConfig = config;
+      if (!emailjsInitialized) {
+        emailjs.init(config.publicKey);
+        emailjsInitialized = true;
+      }
+      return emailjsConfig;
+    }
+
+    loadEmailjsConfig().catch(function (err) {
+      console.error('EmailJS config load error:', err);
+    });
 
     /* ── Hamburger / Drawer ── */
     function toggleMenu() {
@@ -1857,8 +1892,24 @@
     }
 
     /* ── Main submit handler ── */
-    function handleSubmit() {
+    let lastSubmitAt = 0;
+    const SUBMIT_COOLDOWN_MS = 10000;
+
+    async function handleSubmit() {
       clearErrors();
+
+      /* Honeypot spam check */
+      const honeypot = document.getElementById('website');
+      if (honeypot && honeypot.value.trim() !== '') {
+        return;
+      }
+
+      /* Client-side cooldown check */
+      const now = Date.now();
+      if (now - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+        showToast('Please wait a few seconds before sending another message.', true);
+        return;
+      }
 
       const firstName = document.getElementById('firstName').value.trim();
       const lastName = document.getElementById('lastName').value.trim();
@@ -1909,48 +1960,43 @@
         to_name: 'Vaarg Team'
       };
 
-      /* ── Send via EmailJS ──
-         Replace 'service_i2xvjjl' with your Service ID
-         Replace 'template_89j0t0l' with your Template ID
-      ── */
-      emailjs.send('service_8a4ic3g', 'template_89j0t0l', templateParams)
-        .then(function (response) {
-          console.log('EmailJS success:', response.status, response.text);
+      /* ── Send via EmailJS using config from emailjs-config.json ── */
+      try {
+        const config = await loadEmailjsConfig();
+        const response = await emailjs.send(config.serviceId, config.templateId, templateParams);
+        console.log('EmailJS success:', response.status, response.text);
+        lastSubmitAt = Date.now();
 
-          /* Success state */
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
-          btn.style.background = '#16a34a';
+        /* Success state */
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+        btn.style.background = '#16a34a';
 
-          showToast("Message sent! We'll get back to you within 24 hours.", false);
-          resetForm();
-          clearErrors();
+        showToast("Message sent! We'll get back to you within 24 hours.", false);
+        resetForm();
+        clearErrors();
 
-          /* Reset button after 4 seconds */
-          setTimeout(function () {
-            btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
-            btn.style.background = '';
-            btn.disabled = false;
-          }, 4000);
-        })
-        .catch(function (error) {
-          console.error('EmailJS error:', error);
-
-          /* Error state */
-          btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Failed — Try Again';
-          btn.style.background = '#ef4444';
+        /* Reset button after 4 seconds */
+        setTimeout(function () {
+          btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+          btn.style.background = '';
           btn.disabled = false;
+        }, 4000);
+      } catch (error) {
+        console.error('EmailJS error:', error);
 
-          const errDetail = (error && (error.text || error.message))
-            ? ` (${error.status || 'Error'}: ${error.text || error.message})`
-            : '';
-          showToast('Failed to send' + errDetail, true);
+        /* Error state */
+        btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Failed — Try Again';
+        btn.style.background = '#ef4444';
+        btn.disabled = false;
 
-          /* Reset button after 4 seconds */
-          setTimeout(function () {
-            btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
-            btn.style.background = '';
-          }, 4000);
-        });
+        showToast('Failed to send message. Please try again later or email us directly.', true);
+
+        /* Reset button after 4 seconds */
+        setTimeout(function () {
+          btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+          btn.style.background = '';
+        }, 4000);
+      }
     }
 
     /* ── Clear field error on input ── */
