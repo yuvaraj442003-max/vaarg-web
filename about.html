@@ -970,11 +970,35 @@
       }
 
       .page-hero {
-        min-height: 92vh;
+        min-height: auto;
+        padding: 4rem 5% 3rem;
+      }
+
+      .page-hero-content {
+        padding-top: 0;
+        padding-bottom: 0;
       }
 
       .hero-stats {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem 1.5rem;
+        width: 100%;
+        max-width: 440px;
+        margin-top: 2rem;
+        padding: 1.25rem 1rem;
+        background: rgba(11, 17, 32, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        backdrop-filter: blur(8px);
+      }
+
+      .stat-divider {
+        display: none;
       }
 
       .hs-item {
@@ -1077,11 +1101,13 @@
       }
 
       .page-hero {
-        min-height: 100vh;
+        min-height: auto;
+        padding: 3.5rem 5% 2.5rem;
       }
 
       .page-hero-content {
-        padding-bottom: 10rem;
+        padding-top: 0;
+        padding-bottom: 0;
       }
 
       .page-hero h1 {
@@ -1090,6 +1116,7 @@
 
       .hero-sub {
         font-size: 0.88rem;
+        margin-bottom: 0;
       }
 
       .hero-badge {
@@ -1109,7 +1136,17 @@
       }
 
       .hero-stats {
-        grid-template-columns: repeat(2, 1fr);
+        gap: 1.1rem 1rem;
+        margin-top: 1.75rem;
+        padding: 1.1rem 0.75rem;
+      }
+
+      .stat-item .num {
+        font-size: 1.55rem;
+      }
+
+      .stat-item .lbl {
+        font-size: 10.5px;
       }
 
       .hs-num {
@@ -1300,10 +1337,9 @@
         Empowering businesses globally with expert technology, skilled professionals,
         and end-to-end delivery — one solution at a time.
       </p>
+    </div>
 
-
-
-      <div class="hero-stats">
+    <div class="hero-stats">
         <div class="stat-item">
           <div class="num">15<span>+</span></div>
           <div class="lbl">Years Experience</div>
