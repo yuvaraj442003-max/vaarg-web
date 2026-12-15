@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us — Vaarg</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       --accent: #0ea5e9;
@@ -20,7 +28,9 @@
       --radius: 12px;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Poppins', sans-serif;
@@ -47,6 +57,7 @@
       align-items: center;
       flex-shrink: 0;
     }
+
     .topbar .logo img {
       height: 60px;
       width: auto;
@@ -67,19 +78,23 @@
       gap: 1.4rem;
       flex-wrap: wrap;
     }
-    .top-info > div {
+
+    .top-info>div {
       display: flex;
       align-items: center;
       gap: 6px;
     }
+
     .top-info i {
       color: var(--accent);
       font-size: 11px;
     }
+
     .social-icons {
       display: flex;
       gap: 7px;
     }
+
     .social-icons a {
       color: #94a3b8;
       font-size: 11px;
@@ -93,6 +108,7 @@
       text-decoration: none;
       transition: all 0.25s;
     }
+
     .social-icons a:hover {
       background: var(--accent);
       border-color: var(--accent);
@@ -109,7 +125,7 @@
       z-index: 200;
       display: flex;
       align-items: center;
-       margin-left: auto;
+      margin-left: auto;
     }
 
     .nav-logo {
@@ -120,7 +136,8 @@
       text-transform: lowercase;
       text-decoration: none;
       padding: 1rem 0;
-      display: none; /* hidden on desktop — topbar already shows the logo there */
+      display: none;
+      /* hidden on desktop — topbar already shows the logo there */
       align-items: center;
       gap: 8px;
     }
@@ -167,10 +184,14 @@
     }
 
     .nav-links li a:hover::after,
-    .nav-links li a.active::after { transform: scaleX(1); }
+    .nav-links li a.active::after {
+      transform: scaleX(1);
+    }
 
     .nav-links li a.active,
-    .nav-links li a:hover { color: var(--accent); }
+    .nav-links li a:hover {
+      color: var(--accent);
+    }
 
     /* ══ HAMBURGER ══ */
     .hamburger {
@@ -190,13 +211,22 @@
       height: 2px;
       background: var(--dark);
       border-radius: 2px;
-      transition: all 0.35s cubic-bezier(.4,0,.2,1);
+      transition: all 0.35s cubic-bezier(.4, 0, .2, 1);
       transform-origin: center;
     }
 
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
 
     /* ══ MOBILE DRAWER ══ */
     .drawer {
@@ -208,14 +238,16 @@
       background: #fff;
       z-index: 300;
       transform: translateX(-100%);
-      transition: transform 0.38s cubic-bezier(.4,0,.2,1);
-      box-shadow: 4px 0 32px rgba(15,23,42,0.18);
+      transition: transform 0.38s cubic-bezier(.4, 0, .2, 1);
+      box-shadow: 4px 0 32px rgba(15, 23, 42, 0.18);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
     }
 
-    .drawer.open { transform: translateX(0); }
+    .drawer.open {
+      transform: translateX(0);
+    }
 
     .drawer-header {
       background: var(--dark);
@@ -237,8 +269,8 @@
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -249,7 +281,7 @@
     }
 
     .drawer-close:hover {
-      background: rgba(14,165,233,0.2);
+      background: rgba(14, 165, 233, 0.2);
       border-color: var(--accent);
       color: var(--accent);
     }
@@ -268,12 +300,41 @@
       transition: opacity 0.28s, transform 0.28s;
     }
 
-    .drawer.open .drawer-links li:nth-child(1) { opacity:1; transform:none; transition-delay:0.06s; }
-    .drawer.open .drawer-links li:nth-child(2) { opacity:1; transform:none; transition-delay:0.10s; }
-    .drawer.open .drawer-links li:nth-child(3) { opacity:1; transform:none; transition-delay:0.14s; }
-    .drawer.open .drawer-links li:nth-child(4) { opacity:1; transform:none; transition-delay:0.18s; }
-    .drawer.open .drawer-links li:nth-child(5) { opacity:1; transform:none; transition-delay:0.22s; }
-    .drawer.open .drawer-links li:nth-child(6) { opacity:1; transform:none; transition-delay:0.26s; }
+    .drawer.open .drawer-links li:nth-child(1) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.06s;
+    }
+
+    .drawer.open .drawer-links li:nth-child(2) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.10s;
+    }
+
+    .drawer.open .drawer-links li:nth-child(3) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.14s;
+    }
+
+    .drawer.open .drawer-links li:nth-child(4) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.18s;
+    }
+
+    .drawer.open .drawer-links li:nth-child(5) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.22s;
+    }
+
+    .drawer.open .drawer-links li:nth-child(6) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.26s;
+    }
 
     .drawer-links li a {
       display: flex;
@@ -337,7 +398,9 @@
       color: #fff;
     }
 
-    .drawer-links li a.active .link-arrow { color: var(--accent); }
+    .drawer-links li a.active .link-arrow {
+      color: var(--accent);
+    }
 
     .drawer-contact {
       padding: 1rem 1.5rem;
@@ -378,7 +441,9 @@
       transition: opacity 0.3s 0.34s;
     }
 
-    .drawer.open .drawer-socials { opacity: 1; }
+    .drawer.open .drawer-socials {
+      opacity: 1;
+    }
 
     .drawer-socials a {
       width: 36px;
@@ -404,7 +469,7 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15,23,42,0.5);
+      background: rgba(15, 23, 42, 0.5);
       z-index: 280;
       opacity: 0;
       pointer-events: none;
@@ -412,7 +477,10 @@
       backdrop-filter: blur(3px);
     }
 
-    .overlay.show { opacity: 1; pointer-events: all; }
+    .overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
 
     /* ══ PAGE HERO BANNER ══ */
     .page-banner {
@@ -437,20 +505,18 @@
     .page-banner .banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(10, 17, 32, 0.82) 0%,
-        rgba(10, 17, 32, 0.70) 50%,
-        rgba(3, 105, 161, 0.45) 100%
-      );
+      background: linear-gradient(135deg,
+          rgba(10, 17, 32, 0.82) 0%,
+          rgba(10, 17, 32, 0.70) 50%,
+          rgba(3, 105, 161, 0.45) 100%);
     }
 
     .page-banner .banner-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(14,165,233,0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(14,165,233,0.07) 1px, transparent 1px);
+        linear-gradient(rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.07) 1px, transparent 1px);
       background-size: 44px 44px;
     }
 
@@ -461,7 +527,7 @@
       transform: translateX(-50%);
       width: 600px;
       height: 200px;
-      background: radial-gradient(ellipse, rgba(14,165,233,0.18) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(14, 165, 233, 0.18) 0%, transparent 70%);
       border-radius: 50%;
     }
 
@@ -475,8 +541,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(14,165,233,0.15);
-      border: 1px solid rgba(14,165,233,0.3);
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.3);
       border-radius: 50px;
       padding: 5px 16px;
       color: #7dd3fc;
@@ -488,7 +554,10 @@
       animation: fadeUp 0.6s ease both;
     }
 
-    .banner-eyebrow i { font-size: 9px; color: var(--accent); }
+    .banner-eyebrow i {
+      font-size: 9px;
+      color: var(--accent);
+    }
 
     .page-banner h1 {
       font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -498,10 +567,12 @@
       margin-bottom: 0.8rem;
       line-height: 1.1;
       animation: fadeUp 0.7s 0.1s ease both;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
     }
 
-    .page-banner h1 span { color: var(--accent); }
+    .page-banner h1 span {
+      color: var(--accent);
+    }
 
     .page-banner .banner-desc {
       font-size: 0.95rem;
@@ -528,8 +599,14 @@
       transition: color 0.2s;
     }
 
-    .breadcrumb a:hover { color: #7dd3fc; }
-    .breadcrumb i { font-size: 9px; color: #334155; }
+    .breadcrumb a:hover {
+      color: #7dd3fc;
+    }
+
+    .breadcrumb i {
+      font-size: 9px;
+      color: #334155;
+    }
 
     .banner-wave {
       position: absolute;
@@ -539,11 +616,20 @@
       z-index: 3;
     }
 
-    .banner-wave svg { display: block; }
+    .banner-wave svg {
+      display: block;
+    }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     /* ══ CONTACT SECTION ══ */
@@ -560,7 +646,11 @@
       align-items: start;
     }
 
-    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
 
     .section-tag {
       display: inline-block;
@@ -594,14 +684,14 @@
       background: #fff;
       border-radius: var(--radius);
       padding: 1.6rem 1.8rem;
-      box-shadow: 0 2px 16px rgba(15,23,42,0.07);
+      box-shadow: 0 2px 16px rgba(15, 23, 42, 0.07);
       border-left: 4px solid var(--accent);
       transition: transform 0.25s, box-shadow 0.25s;
     }
 
     .office-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 10px 32px rgba(14,165,233,0.13);
+      box-shadow: 0 10px 32px rgba(14, 165, 233, 0.13);
     }
 
     .office-card .office-header {
@@ -624,7 +714,11 @@
       flex-shrink: 0;
     }
 
-    .office-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); }
+    .office-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
 
     .office-card .office-state {
       font-size: 11px;
@@ -650,12 +744,16 @@
       gap: 1.2rem;
     }
 
-    .cd-item { display: flex; align-items: flex-start; gap: 12px; }
+    .cd-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
 
     .cd-icon {
       width: 38px;
       height: 38px;
-      background: rgba(14,165,233,0.15);
+      background: rgba(14, 165, 233, 0.15);
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -675,7 +773,11 @@
       margin-bottom: 3px;
     }
 
-    .cd-item .cd-value { font-size: 0.875rem; color: #e2e8f0; font-weight: 500; }
+    .cd-item .cd-value {
+      font-size: 0.875rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
 
     .cd-item .cd-value a {
       color: #e2e8f0;
@@ -683,13 +785,15 @@
       transition: color 0.2s;
     }
 
-    .cd-item .cd-value a:hover { color: var(--accent); }
+    .cd-item .cd-value a:hover {
+      color: var(--accent);
+    }
 
     .social-card {
       background: #fff;
       border-radius: var(--radius);
       padding: 1.6rem 1.8rem;
-      box-shadow: 0 2px 16px rgba(15,23,42,0.07);
+      box-shadow: 0 2px 16px rgba(15, 23, 42, 0.07);
     }
 
     .social-card h3 {
@@ -702,9 +806,15 @@
       gap: 8px;
     }
 
-    .social-card h3 i { color: var(--accent); }
+    .social-card h3 i {
+      color: var(--accent);
+    }
 
-    .social-links { display: flex; flex-direction: column; gap: 10px; }
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
     .social-link-item {
       display: flex;
@@ -735,21 +845,49 @@
       flex-shrink: 0;
     }
 
-    .sl-fb .sl-icon { background: #1877f2; color: #fff; }
-    .sl-li .sl-icon { background: #0077b5; color: #fff; }
+    .sl-fb .sl-icon {
+      background: #1877f2;
+      color: #fff;
+    }
 
-    .social-link-item .sl-text { flex: 1; }
-    .social-link-item .sl-platform { font-size: 11px; font-weight: 700; color: var(--dark); text-transform: uppercase; letter-spacing: 0.5px; }
-    .social-link-item .sl-handle { font-size: 0.8rem; color: #64748b; }
-    .social-link-item .sl-arrow { color: #94a3b8; font-size: 12px; transition: color 0.2s; }
-    .social-link-item:hover .sl-arrow { color: var(--accent); }
+    .sl-li .sl-icon {
+      background: #0077b5;
+      color: #fff;
+    }
+
+    .social-link-item .sl-text {
+      flex: 1;
+    }
+
+    .social-link-item .sl-platform {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .social-link-item .sl-handle {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .social-link-item .sl-arrow {
+      color: #94a3b8;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+
+    .social-link-item:hover .sl-arrow {
+      color: var(--accent);
+    }
 
     /* ══ CONTACT FORM ══ */
     .contact-form-wrap {
       background: #fff;
       border-radius: 20px;
       padding: 2.5rem 2.8rem;
-      box-shadow: 0 4px 32px rgba(15,23,42,0.09);
+      box-shadow: 0 4px 32px rgba(15, 23, 42, 0.09);
       position: sticky;
       top: 90px;
     }
@@ -809,7 +947,7 @@
     .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
       background: #fff;
     }
 
@@ -818,7 +956,7 @@
     .form-group select.error,
     .form-group textarea.error {
       border-color: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
     }
 
     .form-group .field-error {
@@ -828,10 +966,18 @@
       display: none;
     }
 
-    .form-group .field-error.show { display: block; }
+    .form-group .field-error.show {
+      display: block;
+    }
 
-    .form-group textarea { resize: vertical; min-height: 120px; }
-    .form-group select { cursor: pointer; }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group select {
+      cursor: pointer;
+    }
 
     .form-submit {
       width: 100%;
@@ -855,7 +1001,7 @@
     .form-submit:hover:not(:disabled) {
       background: var(--accent-dark);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(14,165,233,0.3);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
     }
 
     .form-submit:disabled {
@@ -871,7 +1017,10 @@
       margin-top: 1rem;
     }
 
-    .form-note i { color: var(--accent); margin-right: 4px; }
+    .form-note i {
+      color: var(--accent);
+      margin-right: 4px;
+    }
 
     /* Success toast */
     .toast {
@@ -882,7 +1031,7 @@
       border-left: 4px solid #22c55e;
       border-radius: 10px;
       padding: 1rem 1.4rem;
-      box-shadow: 0 8px 32px rgba(15,23,42,0.15);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.15);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -892,15 +1041,30 @@
       z-index: 9999;
       transform: translateY(80px);
       opacity: 0;
-      transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+      transition: all 0.4s cubic-bezier(.34, 1.56, .64, 1);
       max-width: 340px;
     }
 
-    .toast.show { transform: none; opacity: 1; }
-    .toast.toast-error { border-left-color: #ef4444; }
-    .toast .toast-icon { font-size: 18px; }
-    .toast.show .toast-icon { color: #22c55e; }
-    .toast.toast-error .toast-icon { color: #ef4444; }
+    .toast.show {
+      transform: none;
+      opacity: 1;
+    }
+
+    .toast.toast-error {
+      border-left-color: #ef4444;
+    }
+
+    .toast .toast-icon {
+      font-size: 18px;
+    }
+
+    .toast.show .toast-icon {
+      color: #22c55e;
+    }
+
+    .toast.toast-error .toast-icon {
+      color: #ef4444;
+    }
 
     /* ══ MAP ══ */
     .map-section {
@@ -918,7 +1082,11 @@
     }
 
     /* ══ FOOTER ══ */
-    .footer { background: #0a1120; color: #94a3b8; font-size: 0.9rem; }
+    .footer {
+      background: #0a1120;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
 
     .footer-top {
       display: grid;
@@ -936,94 +1104,220 @@
       margin-bottom: 1rem;
     }
 
-    .footer-brand p { line-height: 1.8; color: #64748b; margin-bottom: 1.4rem; font-size: 0.88rem; }
-
-    .footer-socials { display: flex; gap: 10px; }
-
-    .footer-socials a {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid #1e293b;
-      display: flex; align-items: center; justify-content: center;
-      color: #64748b; font-size: 13px; text-decoration: none; transition: all 0.25s;
+    .footer-brand p {
+      line-height: 1.8;
+      color: #64748b;
+      margin-bottom: 1.4rem;
+      font-size: 0.88rem;
     }
 
-    .footer-socials a:hover { background: #0ea5e9; border-color: #0ea5e9; color: #fff; transform: translateY(-2px); }
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .footer-socials a:hover {
+      background: #0ea5e9;
+      border-color: #0ea5e9;
+      color: #fff;
+      transform: translateY(-2px);
+    }
 
     .footer-col h4 {
-      color: #f1f5f9; font-size: 0.95rem; font-weight: 700; margin-bottom: 1.4rem;
-      position: relative; padding-bottom: 0.7rem;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      position: relative;
+      padding-bottom: 0.7rem;
     }
 
     .footer-col h4::after {
-      content: ''; position: absolute; bottom: 0; left: 0;
-      width: 36px; height: 2px; background: #0ea5e9; border-radius: 2px;
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 36px;
+      height: 2px;
+      background: #0ea5e9;
+      border-radius: 2px;
     }
 
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
     .footer-col ul li a {
-      color: #64748b; text-decoration: none; display: flex;
-      align-items: center; gap: 8px; font-size: 0.875rem; transition: color 0.2s, gap 0.2s;
+      color: #64748b;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      transition: color 0.2s, gap 0.2s;
     }
 
-    .footer-col ul li a i { font-size: 11px; color: #0ea5e9; }
-    .footer-col ul li a:hover { color: #0ea5e9; gap: 12px; }
+    .footer-col ul li a i {
+      font-size: 11px;
+      color: #0ea5e9;
+    }
 
-    .footer-contact-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 1.6rem; }
-    .fc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; color: #64748b; }
-    .fc-item i { color: #0ea5e9; margin-top: 3px; font-size: 13px; flex-shrink: 0; }
+    .footer-col ul li a:hover {
+      color: #0ea5e9;
+      gap: 12px;
+    }
 
-    .footer-newsletter p { font-size: 0.82rem; color: #64748b; margin-bottom: 0.6rem; }
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 1.6rem;
+    }
+
+    .fc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .fc-item i {
+      color: #0ea5e9;
+      margin-top: 3px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .footer-newsletter p {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-bottom: 0.6rem;
+    }
 
     .nl-form {
-      display: flex; border-radius: 8px; overflow: hidden; border: 1px solid #1e293b;
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
     }
 
     .nl-form input {
-      flex: 1; background: #0f172a; border: none; outline: none;
-      padding: 0.65rem 1rem; font-size: 0.82rem; color: #f1f5f9; font-family: 'Poppins', sans-serif;
+      flex: 1;
+      background: #0f172a;
+      border: none;
+      outline: none;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      color: #f1f5f9;
+      font-family: 'Poppins', sans-serif;
     }
 
-    .nl-form input::placeholder { color: #334155; }
+    .nl-form input::placeholder {
+      color: #334155;
+    }
 
     .nl-form button {
-      background: #0ea5e9; border: none; padding: 0 1rem;
-      color: #fff; cursor: pointer; font-size: 13px; transition: background 0.2s;
+      background: #0ea5e9;
+      border: none;
+      padding: 0 1rem;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
     }
 
-    .nl-form button:hover { background: #0369a1; }
+    .nl-form button:hover {
+      background: #0369a1;
+    }
 
     .footer-bottom {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.2rem 5%; font-size: 0.82rem; color: #475569; flex-wrap: wrap; gap: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      font-size: 0.82rem;
+      color: #475569;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
-    .footer-bottom strong { color: #0ea5e9; }
+    .footer-bottom strong {
+      color: #0ea5e9;
+    }
 
     /* ══ RESPONSIVE ══ */
     @media (max-width: 960px) {
-      .contact-grid { grid-template-columns: 1fr; }
-      .contact-form-wrap { position: static; }
-      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
-      .top-info > div:not(.social-icons) { display: none; }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-wrap {
+        position: static;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .top-info>div:not(.social-icons) {
+        display: none;
+      }
     }
 
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .topbar { display: none; }
-      .navbar { justify-content: space-between; }
-      .nav-logo { display: flex; }
-      .nav-logo img{
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .topbar {
+        display: none;
+      }
+
+      .navbar {
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        display: flex;
+      }
+
+      .nav-logo img {
         height: 38px;
         width: auto;
-    }
+      }
 
       /* ── Mobile menu: dropdown under the navbar, no dark backdrop ── */
-      .overlay { display: none; }
+      .overlay {
+        display: none;
+      }
 
       .drawer {
         position: fixed;
-        top: 64px;                         /* height of the mobile navbar */
+        top: 64px;
+        /* height of the mobile navbar */
         left: 0;
         width: 100%;
         height: auto;
@@ -1033,7 +1327,7 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        box-shadow: 0 16px 32px rgba(15,23,42,0.15);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.15);
         transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
       }
 
@@ -1046,9 +1340,15 @@
 
       .drawer-header,
       .drawer-contact,
-      .drawer-socials { display: none; }   /* logo + close already live in the navbar */
+      .drawer-socials {
+        display: none;
+      }
 
-      .drawer-links { padding: 0.4rem 0; }
+      /* logo + close already live in the navbar */
+
+      .drawer-links {
+        padding: 0.4rem 0;
+      }
 
       .drawer-links li a {
         border-left: none;
@@ -1063,10 +1363,14 @@
         color: #64748b;
       }
 
-      .drawer-links li a .link-arrow { display: none; }
+      .drawer-links li a .link-arrow {
+        display: none;
+      }
 
       .drawer-links li a:hover,
-      .drawer-links li a.active { border-left-color: transparent; }
+      .drawer-links li a.active {
+        border-left-color: transparent;
+      }
 
       .drawer-links li a.active .nav-icon {
         background: none;
@@ -1075,18 +1379,40 @@
     }
 
     @media (max-width: 600px) {
-      .form-row { grid-template-columns: 1fr; }
-      .contact-details-card { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-      .contact-form-wrap { padding: 1.6rem; }
-      .toast { bottom: 1rem; right: 1rem; left: 1rem; max-width: none; }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-details-card {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-form-wrap {
+        padding: 1.6rem;
+      }
+
+      .toast {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        max-width: none;
+      }
     }
   </style>
 
   <!-- EmailJS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
+
 <body>
 
   <!-- OVERLAY -->
@@ -1158,9 +1484,8 @@
     </div>
 
     <div class="drawer-socials">
-      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.linkedin.com/company/vaarg" target="_blank" rel="noopener noreferrer"
+        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     </div>
   </div>
 
@@ -1174,8 +1499,8 @@
     <div class="top-info">
       <div>
         <i class="fa-solid fa-location-dot"></i>
-        <span>41829 Albrae Street Suite 102 
-Fremont, CA 94538</span>
+        <span>41829 Albrae Street Suite 102
+          Fremont, CA 94538</span>
       </div>
       <div>
         <i class="fa-solid fa-envelope"></i>
@@ -1186,16 +1511,15 @@ Fremont, CA 94538</span>
         <span>+91 6506001215</span>
       </div>
       <div class="social-icons">
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.linkedin.com/company/vaarg" target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
   </div>
 
   <!-- NAVBAR -->
   <nav class="navbar">
-        <a href="index.html" class="nav-logo">
+    <a href="index.html" class="nav-logo">
       <img src="src/img/logo.png" alt="Vaarg Logo"
         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
       <span style="display:none;">vaarg</span>
@@ -1231,16 +1555,12 @@ Fremont, CA 94538</span>
       </div>
       <h1>Contact <span>Us</span></h1>
       <p class="banner-desc">We're here to help. Reach out and our team will respond within 24 hours.</p>
-      <div class="breadcrumb">
-        <a href="index.html">Home</a>
-        <i class="fa-solid fa-angle-right"></i>
-        <span>Contact</span>
-      </div>
+
     </div>
 
     <div class="banner-wave">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 54" preserveAspectRatio="none" width="100%" height="54">
-        <path d="M0,32 C360,56 1080,8 1440,32 L1440,54 L0,54 Z" fill="#f8fafc"/>
+        <path d="M0,32 C360,56 1080,8 1440,32 L1440,54 L0,54 Z" fill="#f8fafc" />
       </svg>
     </div>
   </div>
@@ -1254,7 +1574,8 @@ Fremont, CA 94538</span>
         <div class="contact-intro">
           <span class="section-tag">Get In Touch</span>
           <h2>We'd Love to<br>Hear From You</h2>
-          <p>Whether you have a question about our services, want to start a project, or just want to say hello — our team is ready to answer all your questions.</p>
+          <p>Whether you have a question about our services, want to start a project, or just want to say hello — our
+            team is ready to answer all your questions.</p>
         </div>
 
         <div class="office-card">
@@ -1262,22 +1583,13 @@ Fremont, CA 94538</span>
             <div class="office-icon"><i class="fa-solid fa-building"></i></div>
             <div>
               <div class="office-state">California</div>
-              <h3>California Office</h3>
+
             </div>
           </div>
           <address>41829 Albrae Street, Suite 102<br>Fremont, CA 94538</address>
         </div>
 
-        <div class="office-card">
-          <div class="office-header">
-            <div class="office-icon"><i class="fa-solid fa-building"></i></div>
-            <div>
-              <div class="office-state">North Carolina</div>
-              <h3>North Carolina Office</h3>
-            </div>
-          </div>
-          <address>5736 North Tryon Street, Suite #221A<br>Charlotte, NC 28213</address>
-        </div>
+
 
         <div class="contact-details-card">
           <div class="cd-item">
@@ -1306,15 +1618,9 @@ Fremont, CA 94538</span>
         <div class="social-card">
           <h3><i class="fa-solid fa-share-nodes"></i> Connect With Us</h3>
           <div class="social-links">
-            <a href="#" target="_blank" class="social-link-item sl-fb">
-              <div class="sl-icon"><i class="fab fa-facebook-f"></i></div>
-              <div class="sl-text">
-                <div class="sl-platform">Facebook</div>
-                <div class="sl-handle">facebook.com/vaarginc</div>
-              </div>
-              <i class="fa-solid fa-arrow-right sl-arrow"></i>
-            </a>
-            <a href="#" target="_blank" class="social-link-item sl-li">
+
+            <a href="https://www.linkedin.com/company/vaarg" target="_blank" rel="noopener noreferrer"
+              class="social-link-item sl-li">
               <div class="sl-icon"><i class="fab fa-linkedin-in"></i></div>
               <div class="sl-text">
                 <div class="sl-platform">LinkedIn</div>
@@ -1411,11 +1717,11 @@ Fremont, CA 94538</span>
               onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='inline-block'">
           </a>
         </div>
-        <p>Empowering companies with world-class IT solutions, expert consulting, and future-ready training — built for modern businesses that scale.</p>
+        <p>Empowering companies with world-class IT solutions, expert consulting, and future-ready training — built for
+          modern businesses that scale.</p>
         <div class="footer-socials">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.linkedin.com/company/vaarg" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
 
@@ -1459,7 +1765,7 @@ Fremont, CA 94538</span>
             <span>+91 6506001215</span>
           </div>
         </div>
-        
+
       </div>
     </div>
 
@@ -1480,13 +1786,13 @@ Fremont, CA 94538</span>
        EmailJS — initialise once the page loads
        Replace the public key below with yours
     ───────────────────────────────────────── */
-    emailjs.init("vrcJAoVZ6G8SYOlkl"); // ← Your EmailJS Public Key
+    emailjs.init("f1kOnbhayIRquBw2Q"); // ← Replace with your EmailJS Public Key (not Private Key)
 
     /* ── Hamburger / Drawer ── */
     function toggleMenu() {
-      const drawer    = document.getElementById('drawer');
+      const drawer = document.getElementById('drawer');
       const hamburger = document.getElementById('hamburger');
-      const overlay   = document.getElementById('overlay');
+      const overlay = document.getElementById('overlay');
       drawer.classList.toggle('open');
       hamburger.classList.toggle('open');
       overlay.classList.toggle('show');
@@ -1496,7 +1802,7 @@ Fremont, CA 94538</span>
     function closeMenu() {
       document.getElementById('drawer').classList.remove('open');
       document.getElementById('hamburger').classList.remove('open');
-      document.getElementById('overlay').classList.remove('show'); 
+      document.getElementById('overlay').classList.remove('show');
       document.body.style.overflow = '';
     }
 
@@ -1511,9 +1817,9 @@ Fremont, CA 94538</span>
 
     function showFieldError(fieldId, errorId) {
       const field = document.getElementById(fieldId);
-      const err   = document.getElementById(errorId);
+      const err = document.getElementById(errorId);
       if (field) field.classList.add('error');
-      if (err)   err.classList.add('show');
+      if (err) err.classList.add('show');
     }
 
     function isValidEmail(email) {
@@ -1522,8 +1828,8 @@ Fremont, CA 94538</span>
 
     /* ── Toast ── */
     function showToast(message, isError) {
-      const toast   = document.getElementById('toast');
-      const icon    = toast.querySelector('.toast-icon');
+      const toast = document.getElementById('toast');
+      const icon = toast.querySelector('.toast-icon');
       const msgSpan = document.getElementById('toastMsg');
 
       msgSpan.textContent = message;
@@ -1542,7 +1848,7 @@ Fremont, CA 94538</span>
 
     /* ── Reset form fields ── */
     function resetForm() {
-      ['firstName','lastName','phone','email','company','message'].forEach(id => {
+      ['firstName', 'lastName', 'phone', 'email', 'company', 'message'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -1555,12 +1861,12 @@ Fremont, CA 94538</span>
       clearErrors();
 
       const firstName = document.getElementById('firstName').value.trim();
-      const lastName  = document.getElementById('lastName').value.trim();
-      const phone     = document.getElementById('phone').value.trim();
-      const email     = document.getElementById('email').value.trim();
-      const company   = document.getElementById('company').value.trim();
-      const service   = document.getElementById('service').value;
-      const message   = document.getElementById('message').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
 
       /* ── Validate required fields ── */
       let hasError = false;
@@ -1584,71 +1890,74 @@ Fremont, CA 94538</span>
 
       /* ── Disable button & show loading state ── */
       const btn = document.getElementById('submitBtn');
-      btn.disabled   = true;
-      btn.innerHTML  = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending…';
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending…';
 
       /* ── EmailJS template parameters ──
          These keys must match your EmailJS template variables exactly.
          e.g. in your template use {{from_name}}, {{from_email}}, etc.
       ── */
       const templateParams = {
-        from_name  : firstName + (lastName ? ' ' + lastName : ''),
-        first_name : firstName,
-        last_name  : lastName,
-        from_email : email,
-        phone      : phone || 'Not provided',
-        company    : company || 'Not provided',
-        service    : service || 'Not specified',
-        message    : message,
-        to_name    : 'Vaarg Team'
+        from_name: firstName + (lastName ? ' ' + lastName : ''),
+        first_name: firstName,
+        last_name: lastName,
+        from_email: email,
+        phone: phone || 'Not provided',
+        company: company || 'Not provided',
+        service: service || 'Not specified',
+        message: message,
+        to_name: 'Vaarg Team'
       };
 
       /* ── Send via EmailJS ──
-         Replace 'service_f95vjsu' with your Service ID
-         Replace 'template_bn269e3' with your Template ID
+         Replace 'service_i2xvjjl' with your Service ID
+         Replace 'template_89j0t0l' with your Template ID
       ── */
-      emailjs.send('service_f95vjsu', 'template_bn269e3', templateParams)
-        .then(function(response) {
+      emailjs.send('service_8a4ic3g', 'template_89j0t0l', templateParams)
+        .then(function (response) {
           console.log('EmailJS success:', response.status, response.text);
 
           /* Success state */
-          btn.innerHTML           = '<i class="fa-solid fa-check"></i> Message Sent!';
-          btn.style.background    = '#16a34a';
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+          btn.style.background = '#16a34a';
 
           showToast("Message sent! We'll get back to you within 24 hours.", false);
           resetForm();
           clearErrors();
 
           /* Reset button after 4 seconds */
-          setTimeout(function() {
-            btn.innerHTML        = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+          setTimeout(function () {
+            btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
             btn.style.background = '';
-            btn.disabled         = false;
+            btn.disabled = false;
           }, 4000);
         })
-        .catch(function(error) {
+        .catch(function (error) {
           console.error('EmailJS error:', error);
 
           /* Error state */
-          btn.innerHTML        = '<i class="fa-solid fa-triangle-exclamation"></i> Failed — Try Again';
+          btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Failed — Try Again';
           btn.style.background = '#ef4444';
-          btn.disabled         = false;
+          btn.disabled = false;
 
-          showToast('Something went wrong. Please try again or email us directly at info@vaarg.com', true);
+          const errDetail = (error && (error.text || error.message))
+            ? ` (${error.status || 'Error'}: ${error.text || error.message})`
+            : '';
+          showToast('Failed to send' + errDetail, true);
 
           /* Reset button after 4 seconds */
-          setTimeout(function() {
-            btn.innerHTML        = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+          setTimeout(function () {
+            btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
             btn.style.background = '';
           }, 4000);
         });
     }
 
     /* ── Clear field error on input ── */
-    ['firstName','lastName','email','phone','company','message'].forEach(function(id) {
+    ['firstName', 'lastName', 'email', 'phone', 'company', 'message'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) {
-        el.addEventListener('input', function() {
+        el.addEventListener('input', function () {
           this.classList.remove('error');
           const errEl = document.getElementById('err-' + id);
           if (errEl) errEl.classList.remove('show');
@@ -1657,4 +1966,5 @@ Fremont, CA 94538</span>
     });
   </script>
 </body>
+
 </html>
